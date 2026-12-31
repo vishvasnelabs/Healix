@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" role="img" aria-label="HEALIX runtime process model" data-uid="d04">
+<defs>
+<pattern id="d04-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#132033" stroke-width="0.6"/></pattern>
+<marker id="d04-ar-475569" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+<marker id="d04-ar-64748b" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>
+</defs>
+<style>text{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}</style>
+<rect x="0" y="0" width="1600" height="940" fill="#020617"/>
+<rect x="0" y="0" width="1600" height="940" fill="url(#d04-grid)" opacity="0.75"/>
+<text class="t" x="34" y="36" font-size="11" fill="#34d399" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.1em">04 · RUNTIME PROCESSES</text>
+<text class="t" x="34" y="56" font-size="9.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">One OS process, one event loop — four concurrent execution paths scheduled by timers</text>
+<rect x="30" y="76" width="1540" height="654" rx="14" fill="rgba(15,23,42,0.30)" stroke="#34d399" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="46" y="97" font-size="9.6" fill="#34d399" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">NODE.JS PROCESS · SERVER.MJS · 127.0.0.1:3300  (SWARM_WORKERS=2, SWARM_PROBE=0 IN THIS LOCAL SETUP)</text>
+<text class="t" x="1556" y="97" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">in-process timers + HTTP handler · no child workers, no queue</text>
+<rect x="44" y="126" width="1512" height="132" rx="10" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="58" y="144" font-size="9.6" fill="#22d3ee" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.05em">PATH 1 · HTTP REQUEST  —  any browser page, API client or console fetch</text>
+<rect x="58.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="58.0" y="152" width="200.0" height="92" rx="7" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 65.0 153.6 L 251.0 153.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="70.0" cy="169.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="79.0" y="173.5" font-size="9.2" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">Incoming HTTP</text>
+<text class="t" x="79.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">server.mjs: createServer handler</text>
+<path d="M 258.0 198.0 L 272.0 198.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="272.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="272.0" y="152" width="200.0" height="92" rx="7" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 279.0 153.6 L 465.0 153.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="284.0" cy="169.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="293.0" y="173.5" font-size="9.2" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">basicOk(req)</text>
+<text class="t" x="293.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Basic auth if UI creds are set ·</text>
+<text class="t" x="293.0" y="195.1" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">/api/health open · Bearer swk_ accepted</text>
+<path d="M 472.0 198.0 L 486.0 198.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="486.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="486.0" y="152" width="200.0" height="92" rx="7" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 493.0 153.6 L 679.0 153.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="498.0" cy="169.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="507.0" y="173.5" font-size="9.2" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">contextFor(req)</text>
+<text class="t" x="507.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">swk_ key → org + scopes · else default org</text>
+<text class="t" x="507.0" y="195.1" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">(first row)</text>
+<path d="M 686.0 198.0 L 700.0 198.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="700.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="700.0" y="152" width="200.0" height="92" rx="7" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 707.0 153.6 L 893.0 153.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="712.0" cy="169.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="721.0" y="173.5" font-size="9.2" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">scope(need)</text>
+<text class="t" x="721.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">read / write / admin · &#x27;default&#x27; context</text>
+<text class="t" x="721.0" y="195.1" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">bypasses</text>
+<path d="M 900.0 198.0 L 914.0 198.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="914.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="914.0" y="152" width="200.0" height="92" rx="7" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 921.0 153.6 L 1107.0 153.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="926.0" cy="169.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="935.0" y="173.5" font-size="9.2" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">route handler</text>
+<text class="t" x="935.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">if (url.pathname === …) chain, ~60 branches</text>
+<path d="M 1114.0 198.0 L 1128.0 198.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1128.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1128.0" y="152" width="200.0" height="92" rx="7" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1135.0 153.6 L 1321.0 153.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1140.0" cy="169.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="1149.0" y="173.5" font-size="9.2" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">module or SQL</text>
+<text class="t" x="1149.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">call pipeline / cartographer / herald, or</text>
+<text class="t" x="1149.0" y="195.1" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">q(...) directly</text>
+<path d="M 1328.0 198.0 L 1342.0 198.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1342.0" y="152" width="200.0" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1342.0" y="152" width="200.0" height="92" rx="7" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1349.0 153.6 L 1535.0 153.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1354.0" cy="169.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1363.0" y="173.5" font-size="9.2" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">Response</text>
+<text class="t" x="1363.0" y="184.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">JSON (no-store) · static file · 401/404/500</text>
+<rect x="44" y="268" width="1512" height="132" rx="10" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="58" y="286" font-size="9.6" fill="#34d399" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.05em">PATH 2 · SENTINEL TICK  —  setInterval every 60 s (SWARM_EVERY_MS); first tick 3 s after boot; SWARM_PROBE=0 disables</text>
+<rect x="58.0" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="58.0" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 65.0 295.6 L 224.25 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="70.0" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="79.0" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">tick()</text>
+<text class="t" x="79.0" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">setTimeout(3s) + setInterval(60s)</text>
+<path d="M 231.2 340.0 L 245.2 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="245.25" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="245.25" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 252.25 295.6 L 411.5 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="257.25" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="266.25" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">probeAll()</text>
+<text class="t" x="266.25" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">each enabled subject · checks[] or</text>
+<text class="t" x="266.25" y="337.09999999999997" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">single health</text>
+<path d="M 418.5 340.0 L 432.5 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="432.5" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="432.5" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 439.5 295.6 L 598.75 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="444.5" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="453.5" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">runCheck()</text>
+<text class="t" x="453.5" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">status→marker→latency precedence</text>
+<path d="M 605.8 340.0 L 619.8 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="619.75" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="619.75" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 626.75 295.6 L 786.0 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="631.75" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="640.75" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">write samples</text>
+<text class="t" x="640.75" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">slo_samples · upsert incidents</text>
+<path d="M 793.0 340.0 L 807.0 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="807.0" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="807.0" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 814.0 295.6 L 973.25 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="819.0" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="828.0" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">scanLogs()</text>
+<text class="t" x="828.0" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">journalctl --after-cursor per</text>
+<text class="t" x="828.0" y="337.09999999999997" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">log_source</text>
+<path d="M 980.2 340.0 L 994.2 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="994.25" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="994.25" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1001.25 295.6 L 1160.5 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1006.25" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1015.25" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">settleLogs()</text>
+<text class="t" x="1015.25" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">close kind=log after 15 quiet min</text>
+<path d="M 1167.5 340.0 L 1181.5 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1181.5" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1181.5" y="294" width="173.25" height="92" rx="7" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1188.5 295.6 L 1347.75 295.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1193.5" cy="311.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1202.5" y="315.5" font-size="9.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">reindex stale</text>
+<text class="t" x="1202.5" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">subjects with repo_path · every 10</text>
+<text class="t" x="1202.5" y="337.09999999999997" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">min</text>
+<path d="M 1354.8 340.0 L 1368.8 340.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1368.75" y="294" width="173.25" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1368.75" y="294" width="173.25" height="92" rx="7" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1375.75 295.6 L 1535.0 295.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1380.75" cy="311.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1389.75" y="315.5" font-size="9.2" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">notify + emit</text>
+<text class="t" x="1389.75" y="326.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">notifications · HMAC webhooks</text>
+<rect x="44" y="410" width="1512" height="132" rx="10" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="58" y="428" font-size="9.6" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.05em">PATH 3 · WORKER POOL  —  SWARM_WORKERS loops (default 2); each awaits claim() every 4 s when idle</text>
+<rect x="58.0" y="436" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="58.0" y="436" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 65.0 437.6 L 286.66666666666663 437.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="70.0" cy="453.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="79.0" y="457.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">claim()</text>
+<text class="t" x="79.0" y="468.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">UPDATE tasks … FOR UPDATE SKIP LOCKED</text>
+<path d="M 293.7 482.0 L 307.7 482.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="307.66666666666663" y="436" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="307.66666666666663" y="436" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 314.66666666666663 437.6 L 536.3333333333333 437.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="319.66666666666663" cy="453.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="328.66666666666663" y="457.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">workTask()</text>
+<text class="t" x="328.66666666666663" y="468.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">loop up to SWARM_TASK_STEPS (8)</text>
+<path d="M 543.3 482.0 L 557.3 482.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="557.3333333333333" y="436" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="557.3333333333333" y="436" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 564.3333333333333 437.6 L 785.9999999999999 437.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="569.3333333333333" cy="453.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="578.3333333333333" y="457.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">think()</text>
+<text class="t" x="578.3333333333333" y="468.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">POST LLM chat/completions · JSON thought+action</text>
+<path d="M 793.0 482.0 L 807.0 482.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="807.0" y="436" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="807.0" y="436" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 814.0 437.6 L 1035.6666666666667 437.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="819.0" cy="453.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="828.0" y="457.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">persist step</text>
+<text class="t" x="828.0" y="468.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">task_steps · task progress · heartbeat</text>
+<path d="M 1042.7 482.0 L 1056.7 482.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1056.6666666666665" y="436" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1056.6666666666665" y="436" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1063.6666666666665 437.6 L 1285.3333333333333 437.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1068.6666666666665" cy="453.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="1077.6666666666665" y="457.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">delegate / report</text>
+<text class="t" x="1077.6666666666665" y="468.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">child task + agent_messages row</text>
+<path d="M 1292.3 482.0 L 1306.3 482.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1306.3333333333333" y="436" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1306.3333333333333" y="436" width="235.66666666666666" height="92" rx="7" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1313.3333333333333 437.6 L 1535.0 437.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1318.3333333333333" cy="453.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1327.3333333333333" y="457.5" font-size="9.2" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">finish</text>
+<text class="t" x="1327.3333333333333" y="468.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">status=done · message to Orchestrator</text>
+<rect x="44" y="552" width="1512" height="132" rx="10" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="58" y="570" font-size="9.6" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.05em">PATH 4 · AUTOPILOT TIMER  —  opt-in: SWARM_AUTOPILOT=1; first run 45 s, then every 15 min (SWARM_AUTOPILOT_EVERY_MS); limit 2</text>
+<rect x="58.0" y="578" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="58.0" y="578" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 65.0 579.6 L 286.66666666666663 579.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="70.0" cy="595.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="79.0" y="599.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">tick()</text>
+<text class="t" x="79.0" y="610.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">select open incidents without PR</text>
+<path d="M 293.7 624.0 L 307.7 624.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="307.66666666666663" y="578" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="307.66666666666663" y="578" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 314.66666666666663 579.6 L 536.3333333333333 579.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="319.66666666666663" cy="595.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="328.66666666666663" y="599.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">diagnose()</text>
+<text class="t" x="328.66666666666663" y="610.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">cartographer · confidence score</text>
+<path d="M 543.3 624.0 L 557.3 624.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="557.3333333333333" y="578" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="557.3333333333333" y="578" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 564.3333333333333 579.6 L 785.9999999999999 579.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="569.3333333333333" cy="595.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="578.3333333333333" y="599.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">gate checks</text>
+<text class="t" x="578.3333333333333" y="610.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">skip &lt; 0.55 or insufficient</text>
+<path d="M 793.0 624.0 L 807.0 624.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="807.0" y="578" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="807.0" y="578" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 814.0 579.6 L 1035.6666666666667 579.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="819.0" cy="595.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="828.0" y="599.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">writes guard</text>
+<text class="t" x="828.0" y="610.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">requires SWARM_WRITES=1 · dryRun honoured</text>
+<path d="M 1042.7 624.0 L 1056.7 624.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1056.6666666666665" y="578" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1056.6666666666665" y="578" width="235.66666666666666" height="92" rx="7" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1063.6666666666665 579.6 L 1285.3333333333333 579.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1068.6666666666665" cy="595.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="1077.6666666666665" y="599.5" font-size="9.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">patchIncident()</text>
+<text class="t" x="1077.6666666666665" y="610.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">propose → gate → verify → PR → stage</text>
+<path d="M 1292.3 624.0 L 1306.3 624.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d04-ar-475569))"/>
+<rect x="1306.3333333333333" y="578" width="235.66666666666666" height="92" rx="7" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1306.3333333333333" y="578" width="235.66666666666666" height="92" rx="7" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1313.3333333333333 579.6 L 1535.0 579.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1318.3333333333333" cy="595.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1327.3333333333333" y="599.5" font-size="9.2" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">record</text>
+<text class="t" x="1327.3333333333333" y="610.7" font-size="7.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">autopilot step on incident</text>
+<text class="t" x="58" y="704" font-size="8.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">BOOT  restore settings.writes + settings.llm → startWorkers(SWARM_WORKERS) → startAutopilot() when SWARM_AUTOPILOT=1 → sentinel timer → listen 127.0.0.1:PORT</text>
+<text class="t" x="58" y="720" font-size="8.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">STOP  SIGTERM → server.close() → pool.end() → process.exit(0); background timers are not individually cleared</text>
+<rect x="30" y="770" width="330" height="72" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="30" y="770" width="330" height="72" rx="8" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 38 771.6 L 352 771.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="42" cy="787.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="51" y="791.5" font-size="10.6" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">Browser / API clients</text>
+<text class="t" x="51" y="803.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">HTTP :3300</text>
+<text class="t" x="51" y="814.9" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Basic / swk_ / x-swarm-token</text>
+<path d="M 195.0 730.0 L 195.0 770.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#url(#d04-ar-64748b))"/>
+<rect x="360" y="770" width="250" height="72" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="360" y="770" width="250" height="72" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 368 771.6 L 602 771.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="372" cy="787.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="381" y="791.5" font-size="10.6" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">PostgreSQL 5432</text>
+<text class="t" x="381" y="803.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">pg Pool max 4 · 5 s timeout</text>
+<text class="t" x="381" y="814.9" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">26 tables · only shared state</text>
+<path d="M 485.0 730.0 L 485.0 770.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#url(#d04-ar-64748b))"/>
+<rect x="654" y="770" width="300" height="72" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="654" y="770" width="300" height="72" rx="8" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5" opacity="1.0"/>
+<path d="M 662 771.6 L 946 771.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="666" cy="787.5" r="3.1" fill="#fbbf24" opacity="0.95"/>
+<text class="t" x="675" y="791.5" font-size="10.6" fill="#fde68a" font-weight="700" text-anchor="left" opacity="1.0">Outbound HTTPS (fetch)</text>
+<text class="t" x="675" y="803.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">LLM · GitHub · project health URLs</text>
+<text class="t" x="675" y="814.9" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">webhooks · staging/prod health + canary</text>
+<path d="M 804.0 730.0 L 804.0 770.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#url(#d04-ar-64748b))"/>
+<rect x="1010" y="770" width="340" height="72" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1010" y="770" width="340" height="72" rx="8" fill="rgba(30,41,59,0.65)" stroke="#94a3b8" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1018 771.6 L 1342 771.6" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1022" cy="787.5" r="3.1" fill="#94a3b8" opacity="0.95"/>
+<text class="t" x="1031" y="791.5" font-size="10.6" fill="#cbd5e1" font-weight="700" text-anchor="left" opacity="1.0">Host OS via execFile</text>
+<text class="t" x="1031" y="803.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">journalctl · git · rsync · tar · sudo systemctl</text>
+<text class="t" x="1031" y="814.9" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">free -m · openssl · /bin/sh · local spawn</text>
+<path d="M 1180.0 730.0 L 1180.0 770.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#url(#d04-ar-64748b))"/>
+<rect x="1394" y="770" width="176" height="72" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1394" y="770" width="176" height="72" rx="8" fill="rgba(30,41,59,0.65)" stroke="#94a3b8" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1402 771.6 L 1562 771.6" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1406" cy="787.5" r="3.1" fill="#94a3b8" opacity="0.95"/>
+<text class="t" x="1415" y="791.5" font-size="10.6" fill="#cbd5e1" font-weight="700" text-anchor="left" opacity="1.0">Filesystem</text>
+<text class="t" x="1415" y="803.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">SWARM_STATE_DIR (~/.swarm)</text>
+<text class="t" x="1415" y="814.9" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">repo_path clone · deploy target dirs</text>
+<path d="M 1482.0 730.0 L 1482.0 770.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#url(#d04-ar-64748b))"/>
+<text class="t" x="34" y="862" font-size="8.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">Every path above runs inside the same PID. A slow LLM call blocks one worker loop (await) but not the HTTP event loop; a locked table fails fast because the pool enforces statement_timeout = 5 s.</text>
+<text class="t" x="34" y="878" font-size="8.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">No child worker processes, no cron, no queue broker: background work exists only while server.mjs is running (systemd restarts it on the live host).</text>
+<rect x="34" y="902" width="11" height="11" rx="3" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="51" y="911" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">request path</text>
+<rect x="136.5712" y="902" width="11" height="11" rx="3" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="153.5712" y="911" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">sentinel path</text>
+<rect x="244.44" y="902" width="11" height="11" rx="3" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="261.44" y="911" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">LLM-driven loops</text>
+<rect x="368.2016" y="902" width="11" height="11" rx="3" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="385.2016" y="911" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">PostgreSQL</text>
+<rect x="460.1776" y="902" width="11" height="11" rx="3" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="477.1776" y="911" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">outbound network</text>
+<rect x="583.9392" y="902" width="11" height="11" rx="3" fill="rgba(30,41,59,0.65)" stroke="#94a3b8" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="600.9392" y="911" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">host OS / disk</text>
+</svg>

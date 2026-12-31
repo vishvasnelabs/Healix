@@ -1,0 +1,10 @@
+flowchart TB
+  L1["1 · Perimeter: optional Basic auth (SWARM_UI / PASS) · swk_ API keys · x-swarm-token · loopback binding · optional SWARM_REQUIRE_AUTH"]
+  L2["2 · Identity & tenancy: basicOk → contextFor → scope(read/write/admin) → org_id SQL predicates (partial coverage)"]
+  L3["3 · Change control: Warden (paths, secrets, deps, size) → Verifier tests → GitHub never base / never merge → Approval L1/L2 → Herald health + canary + auto-rollback"]
+  KS["Kill switch: POST /api/swarm/writes → SWARM_WRITES=0 · settings.writes · checked by orchestrator + autopilot"]
+  L4["4 · Audit & integrity: incident_steps · runs · llm_calls · notifications · HMAC webhooks · hashed keys"]
+  L1 --> L2 --> L3 --> L4
+  KS -.-> L3
+  GAP["GAPS: no redaction/retention code despite threat-model claim · LLM key plaintext in settings · no sessions/rotation/rate-limit/2FA · uneven org filters"]:::rose
+  L4 -.- GAP

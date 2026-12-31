@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 944" width="1560" height="944" role="img" aria-label="HEALIX request authentication and authorisation flow" data-uid="d11">
+<defs>
+<pattern id="d11-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#132033" stroke-width="0.6"/></pattern>
+<marker id="d11-ar-94a3b8" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker>
+<marker id="d11-ar-4ade80" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4ade80"/></marker>
+<marker id="d11-ar-fbbf24" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker>
+<marker id="d11-ar-fb7185" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/></marker>
+</defs>
+<style>text{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}</style>
+<rect x="0" y="0" width="1560" height="944" fill="#020617"/>
+<rect x="0" y="0" width="1560" height="944" fill="url(#d11-grid)" opacity="0.75"/>
+<text class="t" x="34" y="36" font-size="11" fill="#fb7185" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.1em">11 · REQUEST AUTHORISATION FLOW</text>
+<text class="t" x="34" y="56" font-size="9.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">From an incoming HTTP request to an org-scoped SQL query — every branch taken in server.mjs</text>
+<rect x="34" y="92" width="250" height="56" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="34" y="92" width="250" height="56" rx="8" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 42 93.6 L 276 93.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="46" cy="109.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="55" y="113.5" font-size="10.4" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">Incoming HTTP request</text>
+<text class="t" x="55" y="125.5" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">method + url + headers</text>
+<path d="M 284.0 120.0 L 324.0 120.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-94a3b8))"/>
+<polygon points="344,120 440,88 536,120 440,152" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.5"/>
+<text class="t" x="440" y="123.0" font-size="8.2" fill="#bbf7d0" font-weight="600" text-anchor="middle" opacity="1.0">path = /api/health ?</text>
+<path d="M 536.0 120.0 L 600.0 120.0" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-4ade80))"/>
+<rect x="600" y="98" width="340" height="44" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="600" y="98" width="340" height="44" rx="8" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.5" opacity="1.0"/>
+<path d="M 608 99.6 L 932 99.6" stroke="#4ade80" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="612" cy="115.5" r="3.1" fill="#4ade80" opacity="0.95"/>
+<text class="t" x="621" y="119.5" font-size="10.2" fill="#bbf7d0" font-weight="700" text-anchor="left" opacity="1.0">200 {ok:true} — no auth</text>
+<text class="t" x="300" y="108" font-size="7.6" fill="#4ade80" font-weight="400" text-anchor="start" opacity="1.0">yes</text>
+<text class="t" x="470" y="168" font-size="7.6" fill="#fbbf24" font-weight="400" text-anchor="middle" opacity="1.0">no</text>
+<path d="M 440.0 152.0 L 440.0 176.0" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-fbbf24))"/>
+<polygon points="250,236 440,202 630,236 440,270" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5"/>
+<text class="t" x="440" y="239.0" font-size="8.2" fill="#fde68a" font-weight="600" text-anchor="middle" opacity="1.0">UI_USER and UI_PASS set?</text>
+<path d="M 630.0 236.0 L 736.0 236.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-94a3b8))"/>
+<text class="t" x="680" y="228" font-size="7.5" fill="#94a3b8" font-weight="400" text-anchor="middle" opacity="1.0">no → allow</text>
+<polygon points="746,236 880,202 1014,236 880,270" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5"/>
+<text class="t" x="880" y="234.8" font-size="8.2" fill="#fde68a" font-weight="600" text-anchor="middle" opacity="1.0">Authorization header</text>
+<text class="t" x="880" y="245.20000000000002" font-size="8.2" fill="#fde68a" font-weight="600" text-anchor="middle" opacity="1.0">is Basic or Bearer swk_ ?</text>
+<path d="M 440.0 270.0 L 440.0 300.0" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-fbbf24))"/>
+<text class="t" x="450" y="294" font-size="7.6" fill="#fbbf24" font-weight="400" text-anchor="start" opacity="1.0">yes</text>
+<rect x="230" y="302" width="420" height="56" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="230" y="302" width="420" height="56" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 238 303.6 L 642 303.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="242" cy="319.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="251" y="323.5" font-size="10.0" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">basicOk(req) — server.mjs</text>
+<text class="t" x="251" y="335.09999999999997" font-size="7.4" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Basic user/pass === env values OR header /^Bearer\s+swk_/ (API keys authenticate downstream)</text>
+<text class="t" x="251" y="345.9" font-size="7.4" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">fail → 401 text &#x27;authentication required&#x27; + WWW-Authenticate: Basic realm=&quot;swarm&quot;</text>
+<path d="M 1014.0 236.0 L 1066.0 236.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-fb7185))"/>
+<text class="t" x="1040" y="228" font-size="7.5" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">no</text>
+<rect x="1066" y="210" width="460" height="52" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1066" y="210" width="460" height="52" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1074 211.6 L 1518 211.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1078" cy="227.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="1087" y="231.5" font-size="10.2" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">401 authentication required</text>
+<text class="t" x="1087" y="243.5" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">WWW-Authenticate: Basic realm=&quot;swarm&quot; (browser prompts)</text>
+<path d="M 394.0 302.0 L 394.0 270.0" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-4ade80))"/>
+<text class="t" x="360" y="290" font-size="7.5" fill="#4ade80" font-weight="400" text-anchor="start" opacity="1.0">pass</text>
+<text class="t" x="34" y="392" font-size="8.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">then</text>
+<path d="M 440.0 358.0 L 440.0 388.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-94a3b8))"/>
+<polygon points="234,420 440,390 646,420 440,450" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5"/>
+<text class="t" x="440" y="423.0" font-size="8.2" fill="#fde68a" font-weight="600" text-anchor="middle" opacity="1.0">SWARM_REQUIRE_AUTH=1 AND /api/* AND no Authorization?</text>
+<path d="M 646.0 420.0 L 700.0 420.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-fb7185))"/>
+<text class="t" x="672" y="412" font-size="7.5" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">yes</text>
+<rect x="700" y="398" width="360" height="44" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="700" y="398" width="360" height="44" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 708 399.6 L 1052 399.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="712" cy="415.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="721" y="419.5" font-size="10.0" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">401 {error: &#x27;an API key is required&#x27;}</text>
+<path d="M 440.0 450.0 L 440.0 480.0" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-4ade80))"/>
+<text class="t" x="450" y="474" font-size="7.5" fill="#4ade80" font-weight="400" text-anchor="start" opacity="1.0">no</text>
+<rect x="34" y="486" width="760" height="128" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="34" y="486" width="760" height="128" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 42 487.6 L 786 487.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="46" cy="503.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="55" y="507.5" font-size="10.6" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">contextFor(req) — tenancy.mjs</text>
+<text class="t" x="55" y="519.5" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">1 · resolveKey(header):  match /^Bearer\s+(swk_\S+)$/ → hashKey() sha256 → select from api_keys join orgs</text>
+<text class="t" x="55" y="530.7" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">     where key_hash=$1 and revoked_at is null → update last_used_at → ctx = { org, key, via:&#x27;key&#x27; }</text>
+<text class="t" x="55" y="541.9" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">2 · no key → defaultOrg(): first row of orgs order by created_at → ctx = { org, key:null, via:&#x27;default&#x27; }</text>
+<text class="t" x="55" y="553.1" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">3 · scope(need):  if ctx.via === &#x27;default&#x27; return true (console / keyless internal call);  else can(key, need)</text>
+<path d="M 440.0 486.0 L 440.0 480.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<path d="M 794.0 550.0 L 850.0 550.0" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-fb7185))"/>
+<polygon points="852,550 1010,510 1168,550 1010,590" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5"/>
+<text class="t" x="1010" y="553.0" font-size="8.2" fill="#fde68a" font-weight="600" text-anchor="middle" opacity="1.0">scope(need) passes?</text>
+<path d="M 1168.0 550.0 L 1212.0 550.0" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-4ade80))"/>
+<text class="t" x="1188" y="542" font-size="7.5" fill="#4ade80" font-weight="400" text-anchor="start" opacity="1.0">yes</text>
+<rect x="1212" y="522" width="314" height="56" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1212" y="522" width="314" height="56" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1220 523.6 L 1518 523.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1224" cy="539.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1233" y="543.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">route handler runs</text>
+<text class="t" x="1233" y="555.5" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">module call and/or q(...) with org_id predicate</text>
+<path d="M 1010.0 590.0 L 1010.0 618.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d11-ar-fb7185))"/>
+<text class="t" x="1020" y="612" font-size="7.5" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">no</text>
+<rect x="760" y="620" width="420" height="46" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="760" y="620" width="420" height="46" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 768 621.6 L 1172 621.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="772" cy="637.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="781" y="641.5" font-size="10.2" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">403 {error: &#x27;… scope required&#x27;}</text>
+<text class="t" x="781" y="653.5" font-size="7.8" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">write / admin / read scope missing</text>
+<rect x="34" y="684" width="560" height="152" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="34" y="684" width="560" height="152" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 42 685.6 L 586 685.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="46" cy="701.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="55" y="705.5" font-size="10.4" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">can(key, need) — scope rules</text>
+<text class="t" x="55" y="717.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">key.scopes is a jsonb array: [&#x27;read&#x27;] · [&#x27;write&#x27;] · [&#x27;admin&#x27;]</text>
+<text class="t" x="55" y="728.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">admin → everything       read → scopes has read OR write       write → scopes has write</text>
+<text class="t" x="55" y="739.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">via=&#x27;default&#x27; (no API key on a loopback console request) bypasses scope() entirely</text>
+<text class="t" x="55" y="750.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Several POST routes additionally check auth(req): x-swarm-token === SWARM_TOKEN when that env is set</text>
+<text class="t" x="55" y="761.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Route-level needs in server.mjs: scope(&#x27;write&#x27;) on subjects/chat/tasks/hooks/approvals/keys-write,</text>
+<text class="t" x="55" y="772.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">scope(&#x27;admin&#x27;) on orgs + keys, scope(&#x27;read&#x27;) on reports.</text>
+<text class="t" x="55" y="783.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">auth(req) token gate: probe · logs/scan · diagnose · patch · deploy · index · orchestrate · promote · rollback</text>
+<rect x="610" y="684" width="916" height="152" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="610" y="684" width="916" height="152" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 618 685.6 L 1518 685.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="622" cy="701.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="631" y="705.5" font-size="10.4" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">Three credentials, three places they are checked</text>
+<text class="t" x="631" y="717.4000000000001" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">HTTP Basic (UI_USER/UI_PASS) — basicOk(), every request except /api/health, only when both env vars are set; unset ⇒ console is open</text>
+<text class="t" x="631" y="728.5000000000001" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">API key swk_ (per org, scopes) — accepted by basicOk as Bearer, then resolved by contextFor; shown once at creation, stored as sha256 only</text>
+<text class="t" x="631" y="739.6000000000001" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">x-swarm-token (SWARM_TOKEN) — auth(req) inside ~10 internal POST handlers; only enforced when env is set, returns 401 &#x27;token required&#x27;</text>
+<text class="t" x="631" y="750.7" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">SWARM_REQUIRE_AUTH=1 — rejects keyless /api/* requests with 401 before contextFor (opt-in; not set locally)</text>
+<text class="t" x="631" y="761.8000000000001" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Note: a keyless loopback request falls back to the first org with via=&#x27;default&#x27; and can use every route when UI auth is unset.</text>
+<text class="t" x="631" y="772.9000000000001" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Every protected handler logs nothing about auth attempts; refused writes only appear where a gate records a step.</text>
+<rect x="34" y="862" width="11" height="11" rx="3" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="51" y="871" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">request</text>
+<rect x="109.2404" y="862" width="11" height="11" rx="3" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="126.2404" y="871" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">auth / tenancy code</text>
+<rect x="246.6072" y="862" width="11" height="11" rx="3" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="263.60720000000003" y="871" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">decision</text>
+<rect x="327.0248" y="862" width="11" height="11" rx="3" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="344.0248" y="871" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">open or allowed</text>
+<rect x="443.68280000000004" y="862" width="11" height="11" rx="3" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="460.68280000000004" y="871" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">handler</text>
+<text class="t" x="34" y="894" font-size="8.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">This flow is the actual order in server.mjs: /api/health short-circuit → basicOk() → SWARM_REQUIRE_AUTH check → contextFor() → scope() → handler. auth(req) is per-route and separate.</text>
+<text class="t" x="34" y="910" font-size="8.0" fill="#fda4af" font-weight="400" text-anchor="start" opacity="1.0">Gaps: no rate limiting, no session cookie, no CSRF (Basic auth only), no audit log of 401/403 responses.</text>
+</svg>

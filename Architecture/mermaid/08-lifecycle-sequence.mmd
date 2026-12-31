@@ -1,0 +1,39 @@
+sequenceDiagram
+  participant SN as Sentinel
+  participant OR as Orchestrator
+  participant PI as Pipeline
+  participant CA as Cartographer
+  participant SU as Surgeon
+  participant LLM as LLM provider
+  participant WA as Warden
+  participant VE as Verifier
+  participant GH as GitHub API
+  participant HE as Herald
+  participant TG as Staging / Prod
+  participant DB as PostgreSQL
+  participant OP as Operator
+  SN->>DB: 1 upsert incident + step detected
+  OR->>DB: 2 plan + budget, transition diagnosing
+  OR->>CA: 3 diagnose(incidentId)
+  CA->>DB: 4 hypothesis + step + run
+  OR->>PI: 5 patchIncident(id)
+  PI->>SU: 6 propose(...)
+  SU->>LLM: 7 POST /chat/completions (JSON find/replace) [recipe first]
+  LLM-->>SU: 8 {find, replace, explanation} + usage
+  SU->>DB: 9 llm_calls + runs
+  PI->>WA: 10 checkPatch(diff)
+  WA->>DB: 11 blocked | cleared step + run
+  PI->>VE: 12 verify(files, test_cmds)
+  VE->>GH: 13 git clone --depth 1
+  VE->>DB: 14 run + step verified/failed
+  PI->>GH: 15 createBranch, putFile, openPR
+  GH-->>PI: 16 PR #, url, sha
+  PI->>DB: 17 incidents.patch/pr_url/branch + steps + outcomes
+  PI->>HE: 18 deploy(branch sha)
+  HE->>GH: 19 GET tarball/sha (or rsync copy tree)
+  HE->>TG: 20 swap, restart, health gate, canary
+  HE->>DB: 21 deployments + steps
+  PI->>DB: 22 L1/L2 approvals row | L3/L4 promote()
+  OP->>HE: 23 approve → promote(deploymentId)
+  HE->>TG: 24 deploy.prod same gates
+  HE->>DB: 25 deployments(env=production), incident verifying, promoted

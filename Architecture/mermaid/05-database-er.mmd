@@ -1,0 +1,53 @@
+erDiagram
+  orgs ||--o{ api_keys : org_id
+  orgs ||--o{ webhooks : org_id
+  webhooks ||--o{ webhook_deliveries : webhook_id
+  orgs ||--o{ subjects : org_id
+  subjects ||--o{ slo_samples : subject_id
+  subjects ||--o{ log_signatures : subject_id
+  subjects ||--o{ repo_files : subject_id
+  subjects ||--o{ symbols : subject_id
+  subjects ||--o{ index_runs : subject_id
+  subjects ||--o{ incidents : subject_id
+  subjects ||--o{ deployments : subject_id
+  incidents ||--o{ incident_steps : incident_id
+  incidents ||--o{ deployments : incident_id
+  incidents ||--o{ notifications : incident_id
+  incidents ||--o{ runs : incident_id
+  incidents ||--o{ llm_calls : incident_id
+  incidents ||--o{ skill_runs : incident_id
+  incidents ||--o{ skills : incident_id
+  agents ||--o{ incidents : specialist_id
+  skills ||--o{ skill_runs : skill_id
+  tasks ||--o{ task_steps : task_id
+  approvals ||..o{ incidents : "logical (no FK)"
+  approvals ||..o{ subjects : "logical (no FK)"
+  chats ||..o{ orgs : "org_id no FK"
+  tasks ||..o{ orgs : "org_id no FK"
+  agent_messages ||..o{ tasks : "task_id no FK"
+  orgs { uuid id PK text slug text name }
+  api_keys { uuid id PK uuid org_id FK text prefix text key_hash jsonb scopes }
+  webhooks { uuid id PK uuid org_id FK text url jsonb events boolean active }
+  webhook_deliveries { bigint id PK uuid webhook_id FK text event int status int attempts }
+  settings { text key PK jsonb value }
+  subjects { uuid id PK uuid org_id FK text slug text tier jsonb checks jsonb deploy jsonb test_cmds }
+  slo_samples { bigint id PK uuid subject_id FK text metric text label numeric value }
+  log_signatures { bigint id PK uuid subject_id FK text signature int count }
+  logs_cursor { text source PK text cursor }
+  notifications { bigint id PK uuid incident_id FK text fingerprint text channel }
+  repo_files { bigint id PK uuid subject_id FK text path text sha text route }
+  symbols { bigint id PK uuid subject_id FK text file text name text kind int line }
+  index_runs { bigint id PK uuid subject_id FK text head_sha int files int changed }
+  incidents { uuid id PK uuid subject_id FK text kind text severity int level uuid specialist_id FK text status jsonb hypothesis jsonb patch }
+  incident_steps { bigint id PK uuid incident_id FK text agent text action jsonb payload }
+  deployments { uuid id PK uuid subject_id FK uuid incident_id FK text sha text env text status jsonb canary }
+  approvals { uuid id PK text kind int level text status uuid incident_id }
+  agents { uuid id PK text name text tier text status int probation numeric accuracy }
+  skills { uuid id PK text name int version text status jsonb steps jsonb rollback }
+  skill_runs { bigint id PK uuid skill_id FK uuid incident_id FK boolean ok }
+  runs { bigint id PK text agent uuid incident_id FK text action int tokens_in int ms }
+  llm_calls { bigint id PK uuid incident_id FK text model text prompt text response }
+  chats { bigint id PK text agent text role text content text project }
+  tasks { bigint id PK text agent text title text status int progress }
+  task_steps { bigint id PK bigint task_id FK int n text agent text thought }
+  agent_messages { bigint id PK text from_agent text to_agent text kind text content }

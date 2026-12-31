@@ -1,0 +1,13 @@
+flowchart LR
+  SRV["Server API"] --> G1[("Tenancy & settings")]; SRV --> G2[("Subjects & telemetry")]; SRV --> G4[("Incidents & delivery")]; SRV --> G5[("Agents & skills")]; SRV --> G6[("Work & transcripts")]
+  SEN["Sentinel 60 s"] -->|slo, incidents, steps, signatures, index| G2 & G3[("Code map")] & G4
+  CA["Cartographer"] -->|hypothesis, step| G4; CA --> G6
+  SU["Surgeon + pipeline"] -->|patch, pr_url, llm_calls, runs| G4 & G6; SU --> G5
+  WA["Warden / Verifier"] --> G4 & G6
+  HE["Herald deploy / rollback"] -->|deployments, steps| G4; HE --> G6; HE --> G5
+  OR["Orchestrator / State / Autopilot"] --> G4; OR --> G5; OR --> G6
+  FA["Factory / skills"] --> G5; FA --> G4
+  WK["Worker pool"] --> G6; WK --> G5
+  CH["Chat handler"] --> G6; CH --> G5; CH --> G4
+  APP["Approvals API"] --> G4
+  EM["Webhook emit"] -->|webhook_deliveries| G1

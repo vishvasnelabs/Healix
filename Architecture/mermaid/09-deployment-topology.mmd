@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph DEV["Local dev host (this Mac · verified)"]
+    APP["Node monolith · 127.0.0.1:3300"] --- PG[("PostgreSQL 19 · 127.0.0.1:5432 · swarm_local")]
+    APP --- FS["~/.local/share/healix-pg · ~/.swarm · source tree"]
+  end
+  OP["Operator browser / API client"] -->|HTTP :3300| APP
+  subgraph DOC["Documented canonical server (not in archive)"]
+    PA["pa · /home/ubuntu/swarm · systemd swarm.service :3300"] --- LP["Live console https://swarm.orilee.92.60.36.177.sslip.io"]
+    DESK["Swarm.app Electron · 127.0.0.1:3302 · local swarm_local"]
+    STG["/home/ubuntu/rehearsal/orilee · orilee_staging · swarm-orilee-stage.service · 420 MB cap"]
+  end
+  APP --> EXT["External: LLM provider · GitHub API · project health URLs · webhook subscribers"]
+  subgraph TM["Deploy-manifest targets"]
+    RT["Rehearsal: subject.deploy — local supervisor OR systemd unit · .prev/.new/.failed swap · health gate · canary"]
+    PT["Production: subject.deploy.prod — only via promote() → deploy(env=production)"]
+  end
+  APP -->|Herald.deploy staging| RT
+  RT -->|approval or auto| PT

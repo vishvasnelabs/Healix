@@ -1,0 +1,11 @@
+flowchart TD
+  S["server.mjs (entry · ~1 142 lines)"] --> O["orchestrator.mjs"] & A["autopilot.mjs"] & P["pipeline.mjs"] & D["drills.mjs"] & SE["sentinel.mjs"] & HE["herald.mjs"] & IN["indexer.mjs"]
+  S --> SK["skills.mjs"] & FA["factory.mjs"] & WO["worker.mjs"] & TE["tenancy.mjs"] & WH["webhooks.mjs"] & RE["reports.mjs"] & ON["onboarding.mjs"] & CA["cartographer.mjs"] & DB["db.mjs"]
+  O --> ST["state.mjs"] & CA & P & FA & SK
+  P --> CA & SU["surgeon.mjs"] & WA["warden.mjs"] & VE["verifier.mjs"] & GI["github.mjs"] & HE & FA & WH
+  HE --> FA & WH & SV["supervisor.mjs"]
+  SE --> LO["logs.mjs"] & TR["tracer.mjs"] & NO["notifier.mjs"] & WH
+  LO --> TR
+  A --> CA & P
+  D --> SE & WA & VE & O & HE & IJ["inject.mjs"]
+  DB --> PG[("PostgreSQL")]

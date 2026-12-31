@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1016" width="1600" height="1016" role="img" aria-label="HEALIX backend module dependencies" data-uid="d03">
+<defs>
+<pattern id="d03-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#132033" stroke-width="0.6"/></pattern>
+<marker id="d03-ar-34d399" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker>
+<marker id="d03-ar-60a5fa" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker>
+<marker id="d03-ar-a78bfa" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker>
+</defs>
+<style>text{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}</style>
+<rect x="0" y="0" width="1600" height="1016" fill="#020617"/>
+<rect x="0" y="0" width="1600" height="1016" fill="url(#d03-grid)" opacity="0.75"/>
+<text class="t" x="34" y="36" font-size="11" fill="#34d399" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.1em">03 · BACKEND ARCHITECTURE</text>
+<text class="t" x="34" y="56" font-size="9.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">28 ES module files, imported into one process — module map with actual import lists</text>
+<rect x="30" y="76" width="1540" height="86" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="30" y="76" width="1540" height="86" rx="8" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.5" opacity="1.0"/>
+<path d="M 38 77.6 L 1562 77.6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="42" cy="93.5" r="3.1" fill="#22d3ee" opacity="0.95"/>
+<text class="t" x="51" y="97.5" font-size="12.0" fill="#a5f3fc" font-weight="700" text-anchor="left" opacity="1.0">server.mjs — the only entry point (HTTP server + process bootstrap)</text>
+<text class="t" x="1559" y="94" font-size="8.2" fill="#22d3ee" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">entry · ~1 142 lines</text>
+<text class="t" x="51" y="117" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">imports 15 internal modules:  db · sentinel · indexer · cartographer · pipeline · herald · orchestrator · skills · factory · autopilot · worker · tenancy · webhooks · reports · onboarding   (+ dynamic import of skills.mjs in /api/skills/:id/test)</text>
+<text class="t" x="51" y="133" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">owns: node:http server · ~60 API branches · 15 page routes · static files · /api/chat · settings + kill switch · boot: startWorkers → startAutopilot? → sentinel timer → listen</text>
+<text class="t" x="51" y="149" font-size="8.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">all routes live in this one file — no router library, no controllers directory, no build step</text>
+<rect x="30" y="190" width="520" height="430" rx="14" fill="rgba(15,23,42,0.30)" stroke="#34d399" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="46" y="211" font-size="9.6" fill="#34d399" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">CONTROL &amp; EXECUTION</text>
+<text class="t" x="536" y="211" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">drives the pipeline</text>
+<rect x="46" y="232" width="238" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="46" y="232" width="238" height="104" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 54 233.6 L 276 233.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="58" cy="249.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="67" y="253.5" font-size="10.8" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">orchestrator.mjs</text>
+<text class="t" x="67" y="268" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">plan() / run() · budget · specialists · skills</text>
+<text class="t" x="67" y="282.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ state · cartographer · pipeline · factory ·</text>
+<text class="t" x="67" y="291.6" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">skills · db</text>
+<rect x="296" y="232" width="238" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="296" y="232" width="238" height="104" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 304 233.6 L 526 233.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="308" cy="249.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="317" y="253.5" font-size="10.8" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">pipeline.mjs</text>
+<text class="t" x="317" y="268" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">diagnose→propose→gate→verify→PR→stage</text>
+<text class="t" x="317" y="282.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ cartographer · surgeon · warden · verifier ·</text>
+<text class="t" x="317" y="291.6" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">github · herald · factory · webhooks · db</text>
+<rect x="46" y="360" width="238" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="46" y="360" width="238" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 54 361.6 L 276 361.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="58" cy="377.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="67" y="381.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">autopilot.mjs</text>
+<text class="t" x="67" y="396" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">timed loop · diagnose + patch (opt-in)</text>
+<text class="t" x="67" y="410.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ cartographer · pipeline · db</text>
+<rect x="296" y="360" width="238" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="296" y="360" width="238" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 304 361.6 L 526 361.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="308" cy="377.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="317" y="381.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">worker.mjs</text>
+<text class="t" x="317" y="396" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">task pool · LLM steps · delegate/report</text>
+<text class="t" x="317" y="410.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ db (LLM via fetch)</text>
+<rect x="46" y="488" width="238" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="46" y="488" width="238" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 54 489.6 L 276 489.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="58" cy="505.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="67" y="509.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">drills.mjs</text>
+<text class="t" x="67" y="524" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">D1–D12 fault drills + red-team checks</text>
+<text class="t" x="67" y="538.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ sentinel · warden · verifier · orchestrator</text>
+<text class="t" x="67" y="547.6" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">· herald · inject · db</text>
+<rect x="296" y="488" width="238" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="296" y="488" width="238" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 304 489.6 L 526 489.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="308" cy="505.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="317" y="509.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">probe-cli.mjs</text>
+<text class="t" x="317" y="524" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">one-shot probe from the shell</text>
+<text class="t" x="317" y="538.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ sentinel · db</text>
+<rect x="566" y="190" width="500" height="430" rx="14" fill="rgba(15,23,42,0.30)" stroke="#34d399" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="582" y="211" font-size="9.6" fill="#34d399" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">DETECTION, EVIDENCE &amp; INDEXING</text>
+<text class="t" x="1052" y="211" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">what happened, where</text>
+<rect x="582" y="232" width="228" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="582" y="232" width="228" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 590 233.6 L 802 233.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="594" cy="249.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="603" y="253.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">sentinel.mjs</text>
+<text class="t" x="603" y="268" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">probes + log ingestion + auto-resolve</text>
+<text class="t" x="603" y="282.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ logs · tracer · notifier · webhooks · db</text>
+<rect x="822" y="232" width="228" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="822" y="232" width="228" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 830 233.6 L 1042 233.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="834" cy="249.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="843" y="253.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">cartographer.mjs</text>
+<text class="t" x="843" y="268" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">frames → file → symbol → blame → hypothesis</text>
+<text class="t" x="843" y="282.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ db (+ git CLI for blame)</text>
+<rect x="582" y="360" width="228" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="582" y="360" width="228" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 590 361.6 L 802 361.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="594" cy="377.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="603" y="381.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">logs.mjs</text>
+<text class="t" x="603" y="396" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">journalctl reader · durable cursor</text>
+<text class="t" x="603" y="410.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ tracer · db</text>
+<rect x="822" y="360" width="228" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="822" y="360" width="228" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 830 361.6 L 1042 361.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="834" cy="377.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="843" y="381.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">tracer.mjs</text>
+<text class="t" x="843" y="396" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">classify · normalise · sha1 signature</text>
+<text class="t" x="843" y="410.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ — (node:crypto only)</text>
+<rect x="582" y="488" width="228" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="582" y="488" width="228" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 590 489.6 L 802 489.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="594" cy="505.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="603" y="509.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">indexer.mjs</text>
+<text class="t" x="603" y="524" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">symbol + Next.js route index (repo_path)</text>
+<text class="t" x="603" y="538.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ db</text>
+<rect x="822" y="488" width="228" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="822" y="488" width="228" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 830 489.6 L 1042 489.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="834" cy="505.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="843" y="509.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">notifier.mjs</text>
+<text class="t" x="843" y="524" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">one message per fault per quiet window</text>
+<text class="t" x="843" y="538.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ db</text>
+<rect x="1082" y="190" width="488" height="430" rx="14" fill="rgba(15,23,42,0.30)" stroke="#60a5fa" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="1098" y="211" font-size="9.6" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">CHANGE &amp; DELIVERY</text>
+<text class="t" x="1556" y="211" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">patch to production</text>
+<rect x="1098" y="232" width="222" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1098" y="232" width="222" height="104" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1106 233.6 L 1312 233.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1110" cy="249.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="1119" y="253.5" font-size="10.8" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">surgeon.mjs</text>
+<text class="t" x="1119" y="268" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">recipe / LLM one-line find → replace</text>
+<text class="t" x="1119" y="282.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ — (fs + LLM via fetch)</text>
+<rect x="1332" y="232" width="222" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1332" y="232" width="222" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1340 233.6 L 1546 233.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1344" cy="249.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1353" y="253.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">warden.mjs</text>
+<text class="t" x="1353" y="268" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">4 blocking gates · fail closed</text>
+<text class="t" x="1353" y="282.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ — (pure functions)</text>
+<rect x="1098" y="360" width="222" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1098" y="360" width="222" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1106 361.6 L 1312 361.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1110" cy="377.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1119" y="381.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">verifier.mjs</text>
+<text class="t" x="1119" y="396" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">fresh clone → apply → test_cmds</text>
+<text class="t" x="1119" y="410.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ — (git + /bin/sh)</text>
+<rect x="1332" y="360" width="222" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1332" y="360" width="222" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1340 361.6 L 1546 361.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1344" cy="377.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1353" y="381.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">github.mjs</text>
+<text class="t" x="1353" y="396" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">branch · file · PR · tarball (never merges)</text>
+<text class="t" x="1353" y="410.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ — (fetch + App JWT)</text>
+<rect x="1098" y="488" width="222" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1098" y="488" width="222" height="104" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1106 489.6 L 1312 489.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1110" cy="505.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="1119" y="509.5" font-size="10.8" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">herald.mjs</text>
+<text class="t" x="1119" y="524" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">deploy · health · canary · rollback · promote</text>
+<text class="t" x="1119" y="538.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ factory · webhooks · supervisor · db</text>
+<rect x="1332" y="488" width="222" height="104" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1332" y="488" width="222" height="104" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1340 489.6 L 1546 489.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1344" cy="505.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1353" y="509.5" font-size="10.8" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">supervisor.mjs</text>
+<text class="t" x="1353" y="524" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">local rehearsal process control</text>
+<text class="t" x="1353" y="538.0" font-size="7.5" fill="#93a4b8" font-weight="400" text-anchor="start" opacity="1.0">↳ — (child_process)</text>
+<path d="M 284.0 284.0 L 296.0 284.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-34d399))"/>
+<path d="M 696.0 336.0 L 696.0 360.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-34d399))"/>
+<path d="M 810.0 412.0 L 822.0 412.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-34d399))"/>
+<path d="M 1320.0 284.0 L 1332.0 284.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-60a5fa))"/>
+<path d="M 1443.0 336.0 L 1443.0 348.0 L 1209.0 348.0 L 1209.0 360.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-60a5fa))"/>
+<path d="M 1320.0 412.0 L 1332.0 412.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-60a5fa))"/>
+<path d="M 1443.0 464.0 L 1443.0 476.0 L 1209.0 476.0 L 1209.0 488.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-60a5fa))"/>
+<path d="M 1320.0 540.0 L 1332.0 540.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-60a5fa))"/>
+<text class="t" x="46" y="610" font-size="7.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">orchestrator → pipeline  ·  sentinel → logs → tracer  ·  surgeon → warden → verifier → github → herald → supervisor</text>
+<text class="t" x="582" y="610" font-size="7.9" fill="#8ca0b3" font-weight="400" text-anchor="start" opacity="1.0">arrows shown are the primary call chain; every import is listed on the cards</text>
+<text class="t" x="1098" y="610" font-size="7.9" fill="#8ca0b3" font-weight="400" text-anchor="start" opacity="1.0">agent modules are library code — no agent process, no queue</text>
+<rect x="30" y="640" width="1540" height="172" rx="14" fill="rgba(15,23,42,0.30)" stroke="#94a3b8" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="46" y="661" font-size="9.6" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">GOVERNANCE, INTEGRATIONS &amp; SHARED SERVICES</text>
+<text class="t" x="1556" y="661" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">each imports db.mjs except inject.mjs</text>
+<rect x="46" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="46" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 54 683.6 L 216 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="58" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="67" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">factory.mjs</text>
+<text class="t" x="67" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">agents as rows · outcomes</text>
+<text class="t" x="67" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">T0→T1 · retire · depth ≤2</text>
+<rect x="236" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="236" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 244 683.6 L 406 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="248" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="257" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">skills.mjs</text>
+<text class="t" x="257" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">runbooks draft→tested→active</text>
+<text class="t" x="257" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">forbidden tool list enforced</text>
+<rect x="426" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="426" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 434 683.6 L 596 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="438" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="447" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">webhooks.mjs</text>
+<text class="t" x="447" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">HMAC-SHA256 deliveries</text>
+<text class="t" x="447" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">1 retry · deliveries logged</text>
+<rect x="616" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="616" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 624 683.6 L 786 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="628" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="637" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">tenancy.mjs</text>
+<text class="t" x="637" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">orgs · swk_ keys · scopes</text>
+<text class="t" x="637" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">contextFor(req)</text>
+<rect x="806" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="806" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 814 683.6 L 976 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="818" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="827" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">onboarding.mjs</text>
+<text class="t" x="827" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">validate() + createSubject()</text>
+<text class="t" x="827" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">org_id from request ctx</text>
+<rect x="996" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="996" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1004 683.6 L 1166 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1008" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1017" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">reports.mjs</text>
+<text class="t" x="1017" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">SLA medians by stage</text>
+<text class="t" x="1017" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">cost per agent · denominators</text>
+<rect x="1186" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1186" y="682" width="178" height="92" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1194 683.6 L 1356 683.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1198" cy="699.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1207" y="703.5" font-size="10.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">state.mjs</text>
+<text class="t" x="1207" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">transition() + guards</text>
+<text class="t" x="1207" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">refusals recorded</text>
+<rect x="1376" y="682" width="178" height="92" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1376" y="682" width="178" height="92" rx="8" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1384 683.6 L 1546 683.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1388" cy="699.5" r="3.1" fill="#fbbf24" opacity="0.95"/>
+<text class="t" x="1397" y="703.5" font-size="10.2" fill="#fde68a" font-weight="700" text-anchor="left" opacity="1.0">inject.mjs</text>
+<text class="t" x="1397" y="715.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">drill HTTP + TLS endpoint</text>
+<text class="t" x="1397" y="726.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no db import</text>
+<path d="M 801.0 774.0 L 801.0 834.0" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-a78bfa))"/>
+<text class="t" x="810" y="808" font-size="7.8" fill="#a78bfa" font-weight="400" text-anchor="start" opacity="1.0">imports q() from db.mjs</text>
+<rect x="30" y="834" width="1540" height="62" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="30" y="834" width="1540" height="62" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 38 835.6 L 1562 835.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="42" cy="851.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="51" y="855.5" font-size="11.6" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">db.mjs — the single data-access layer</text>
+<text class="t" x="1559" y="852" font-size="8.2" fill="#a78bfa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">pg · Pool · max 4 · 5 s</text>
+<text class="t" x="51" y="872" font-size="7.9" fill="#c4b5fd" font-weight="400" text-anchor="start" opacity="1.0">export const pool = new Pool({ connectionString: DATABASE_URL, max: 4, statement_timeout: 5000, query_timeout: 5000 })     export const q = (t, p) =&gt; pool.query(t, p)</text>
+<text class="t" x="51" y="886" font-size="7.6" fill="#a78bfa" font-weight="400" text-anchor="start" opacity="1.0">every SQL statement in the system is a tagged template calling q(...) directly from its module — no ORM, no repository layer, no migrations runner (SQL files applied by hand / psql)</text>
+<path d="M 801.0 896.0 L 801.0 916.0" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d03-ar-a78bfa))"/>
+<rect x="430" y="916" width="740" height="44" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="430" y="916" width="740" height="44" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 438 917.6 L 1162 917.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="442" cy="933.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="451" y="937.5" font-size="10.6" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">PostgreSQL · database swarm_local</text>
+<text class="t" x="1159" y="934" font-size="8.2" fill="#a78bfa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">26 tables</text>
+<text class="t" x="451" y="948" font-size="7.9" fill="#c4b5fd" font-weight="400" text-anchor="start" opacity="1.0">the only shared state across restarts · schema.sql + migrations 001–013</text>
+<rect x="34" y="986" width="11" height="11" rx="3" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="51" y="995" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">backend module</text>
+<rect x="147.1664" y="986" width="11" height="11" rx="3" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="164.1664" y="995" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">agent / pipeline module</text>
+<rect x="308.01120000000003" y="986" width="11" height="11" rx="3" fill="rgba(8,51,68,0.60)" stroke="#22d3ee" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="325.01120000000003" y="995" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">HTTP entry</text>
+<rect x="399.98720000000003" y="986" width="11" height="11" rx="3" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="416.98720000000003" y="995" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">database layer</text>
+<rect x="513.1536000000001" y="986" width="11" height="11" rx="3" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="530.1536000000001" y="995" font-size="8.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">external-only module</text>
+<text class="t" x="1566" y="994" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">full import matrix in Appendix C</text>
+</svg>

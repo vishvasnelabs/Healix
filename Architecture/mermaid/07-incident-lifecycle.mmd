@@ -1,0 +1,28 @@
+flowchart TD
+  W["WATCH · probe every 60 s / POST /api/probe"] --> H{"healthy?"}
+  H -->|yes| R["auto-resolve health/latency incidents without PR"]
+  H -->|fault| I["INCIDENT open/update · fingerprint · occurrences · level L1–L4"]
+  LG["Log path: journalctl cursor → Tracer signature → threshold → log incident L3"] --> I
+  I --> C{"Diagnose: confidence ≥ floor 0.55?"}
+  C -->|no| NH["needs_human — stop"]
+  C -->|actionable| S["PROPOSE · Surgeon: recipe or LLM one-line replace (kill switch checked)"]
+  S --> WN{"Warden gates pass? (paths, secrets, deps, size)"}
+  WN -->|block| BL["blocked — stop"]
+  WN -->|cleared| V["VERIFY · clone + apply + test_cmds"]
+  V --> TV{"tests green?"}
+  TV -->|fail| TF["tests_failed — stop"]
+  TV -->|pass| PR["GitHub: branch swarm/incident-<id8> + PR (never base, never merge)"]
+  PR --> DS{"deploy manifest + auto-stage?"}
+  DS -->|no| P1["PR open — stop (human review)"]
+  DS -->|yes| ST["REHEARSE · Herald staging: swap → restart → health gate → canary"]
+  ST --> HC{"health + canary clean?"}
+  HC -->|no| RB["auto rollback to .prev + restart"] --> I
+  HC -->|deployed| PA{"deploy.prod.auto?"}
+  PA -->|no| P2["staged only — stop"]
+  PA -->|yes| LV{"level L1 / L2?"}
+  LV -->|yes| AP["Approval pending"] -->|approved| PROD
+  AP -->|rejected| RJ["closed — stop"]
+  LV -->|no L3/L4| PROD["PROMOTE · deploy(env=production) same gates"]
+  PROD --> PH{"production healthy?"}
+  PH -->|no| PRB["auto rollback"] --> I
+  PH -->|yes| OK["promoted · incident → verifying"]

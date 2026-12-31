@@ -1,0 +1,12 @@
+flowchart TD
+  R["Incoming HTTP request"] --> H{"/api/health?"}
+  H -->|yes| OK["200 {ok:true}"]
+  H -->|no| U{"UI_USER & UI_PASS set?"}
+  U -->|no → allow| CTX
+  U -->|yes| BK["basicOk(): Basic user/pass OR Bearer swk_ passes"] -->|fail| E401["401 authentication required (WWW-Authenticate Basic)"]
+  BK -->|pass| RA{"SWARM_REQUIRE_AUTH=1 & /api/* & no Authorization?"}
+  RA -->|yes| A401["401 {error: 'an API key is required'}"]
+  RA -->|no| CTX["contextFor(req): resolveKey(Bearer swk_) → org+scopes via key; else default org via='default'"]
+  CTX --> SC{"scope(need) passes? via default ⇒ true; else can(key, need)"}
+  SC -->|no| E403["403 scope required"]
+  SC -->|yes| HDL["route handler: module call / q(...) with org_id predicate"]

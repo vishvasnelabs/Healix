@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1010" width="1600" height="1010" role="img" aria-label="HEALIX security architecture" data-uid="d10">
+<defs>
+<pattern id="d10-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#132033" stroke-width="0.6"/></pattern>
+<marker id="d10-ar-fb7185" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/></marker>
+</defs>
+<style>text{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}</style>
+<rect x="0" y="0" width="1600" height="1010" fill="#020617"/>
+<rect x="0" y="0" width="1600" height="1010" fill="url(#d10-grid)" opacity="0.75"/>
+<text class="t" x="34" y="36" font-size="11" fill="#fb7185" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.1em">10 · SECURITY ARCHITECTURE</text>
+<text class="t" x="34" y="56" font-size="9.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">Five layers of control, each mapped to the code that enforces it — gaps are labelled, not hidden</text>
+<rect x="24" y="76" width="1552" height="170" rx="14" fill="rgba(15,23,42,0.30)" stroke="#fb7185" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="40" y="97" font-size="9.6" fill="#fb7185" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">LAYER 1 · PERIMETER &amp; AUTHENTICATION</text>
+<text class="t" x="1562" y="97" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">server.mjs: basicOk() · auth() · server.listen(&#x27;127.0.0.1&#x27;)</text>
+<rect x="40" y="116" width="370" height="112" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="40" y="116" width="370" height="112" rx="8" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5" opacity="1.0"/>
+<path d="M 48 117.6 L 402 117.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="52" cy="133.5" r="3.1" fill="#fbbf24" opacity="0.95"/>
+<text class="t" x="61" y="137.5" font-size="10.4" fill="#fde68a" font-weight="700" text-anchor="left" opacity="1.0">HTTP Basic auth for UI</text>
+<rect x="358.82640000000004" y="107" width="42.17359999999999" height="17" rx="8.5" fill="#020617" stroke="#fbbf24" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="379.9132" y="118.6" font-size="7.8" fill="#fbbf24" font-weight="700" text-anchor="middle" opacity="1.0">OPT-IN</text>
+<text class="t" x="61" y="149.39999999999998" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">SWARM_UI_USER + SWARM_UI_PASS</text>
+<text class="t" x="61" y="160.49999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">checked on every path except /api/health</text>
+<text class="t" x="61" y="171.59999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">401 + WWW-Authenticate when wrong</text>
+<text class="t" x="48" y="268" font-size="7.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">API keys pass basicOk if Bearer swk_…</text>
+<rect x="426" y="116" width="370" height="112" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="426" y="116" width="370" height="112" rx="8" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.5" opacity="1.0"/>
+<path d="M 434 117.6 L 788 117.6" stroke="#4ade80" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="438" cy="133.5" r="3.1" fill="#4ade80" opacity="0.95"/>
+<text class="t" x="447" y="137.5" font-size="10.4" fill="#bbf7d0" font-weight="700" text-anchor="left" opacity="1.0">API keys swk_…</text>
+<rect x="721.3484" y="107" width="65.6516" height="17" rx="8.5" fill="#020617" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="754.1741999999999" y="118.6" font-size="7.8" fill="#4ade80" font-weight="700" text-anchor="middle" opacity="1.0">IMPLEMENTED</text>
+<text class="t" x="447" y="149.39999999999998" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Bearer header → sha256 hash lookup</text>
+<text class="t" x="447" y="160.49999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">plaintext shown once, never stored</text>
+<text class="t" x="447" y="171.59999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">revoked_at checked; last_used updated</text>
+<text class="t" x="434" y="268" font-size="7.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">name · prefix · scopes jsonb</text>
+<rect x="812" y="116" width="370" height="112" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="812" y="116" width="370" height="112" rx="8" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5" opacity="1.0"/>
+<path d="M 820 117.6 L 1174 117.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="824" cy="133.5" r="3.1" fill="#fbbf24" opacity="0.95"/>
+<text class="t" x="833" y="137.5" font-size="10.4" fill="#fde68a" font-weight="700" text-anchor="left" opacity="1.0">Shared token auth()</text>
+<rect x="1130.8264" y="107" width="42.17359999999999" height="17" rx="8.5" fill="#020617" stroke="#fbbf24" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1151.9132" y="118.6" font-size="7.8" fill="#fbbf24" font-weight="700" text-anchor="middle" opacity="1.0">OPT-IN</text>
+<text class="t" x="833" y="149.39999999999998" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">x-swarm-token header = SWARM_TOKEN</text>
+<text class="t" x="833" y="160.49999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">gates internal POST routes when set</text>
+<text class="t" x="833" y="171.59999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">returns 401 &#x27;token required&#x27;</text>
+<text class="t" x="820" y="268" font-size="7.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">probe, diagnose, patch, deploy, promote, rollback, index, logs/scan</text>
+<rect x="1198" y="116" width="370" height="112" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1198" y="116" width="370" height="112" rx="8" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1206 117.6 L 1560 117.6" stroke="#4ade80" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1210" cy="133.5" r="3.1" fill="#4ade80" opacity="0.95"/>
+<text class="t" x="1219" y="137.5" font-size="10.4" fill="#bbf7d0" font-weight="700" text-anchor="left" opacity="1.0">Network binding</text>
+<rect x="1493.3484" y="107" width="65.6516" height="17" rx="8.5" fill="#020617" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1526.1742000000002" y="118.6" font-size="7.8" fill="#4ade80" font-weight="700" text-anchor="middle" opacity="1.0">IMPLEMENTED</text>
+<text class="t" x="1219" y="149.39999999999998" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">http.createServer().listen(PORT, &#x27;127.0.0.1&#x27;)</text>
+<text class="t" x="1219" y="160.49999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no TLS in the app — proxy terminates</text>
+<text class="t" x="1219" y="171.59999999999997" font-size="7.7" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">SWARM_REQUIRE_AUTH=1 rejects keyless /api/*</text>
+<text class="t" x="1206" y="268" font-size="7.2" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">console exposure residual risk in THREAT-MODEL</text>
+<rect x="24" y="264" width="1552" height="196" rx="14" fill="rgba(15,23,42,0.30)" stroke="#fb7185" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="40" y="285" font-size="9.6" fill="#fb7185" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">LAYER 2 · IDENTITY &amp; TENANCY  (TENANCY.MJS, SERVER.MJS)</text>
+<text class="t" x="1562" y="285" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">scopes: read · write · admin</text>
+<rect x="40" y="302" width="228" height="58" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="40" y="302" width="228" height="58" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 48 303.6 L 260 303.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="52" cy="319.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="61" y="323.5" font-size="10.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">Request arrives</text>
+<text class="t" x="61" y="335.2" font-size="7.5" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Authorization header</text>
+<path d="M 268.0 331.0 L 282.0 331.0" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="282" y="302" width="228" height="58" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="282" y="302" width="228" height="58" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 290 303.6 L 502 303.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="294" cy="319.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="303" y="323.5" font-size="10.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">basicOk()</text>
+<text class="t" x="303" y="335.2" font-size="7.5" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">open /api/health; basic or swk_ passes</text>
+<path d="M 510.0 331.0 L 524.0 331.0" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="524" y="302" width="228" height="58" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="524" y="302" width="228" height="58" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 532 303.6 L 744 303.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="536" cy="319.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="545" y="323.5" font-size="10.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">contextFor(req)</text>
+<text class="t" x="545" y="335.2" font-size="7.5" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">resolveKey → api_keys join orgs</text>
+<path d="M 752.0 331.0 L 766.0 331.0" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="766" y="302" width="228" height="58" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="766" y="302" width="228" height="58" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 774 303.6 L 986 303.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="778" cy="319.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="787" y="323.5" font-size="10.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">scope(need)</text>
+<text class="t" x="787" y="335.2" font-size="7.5" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">key scopes, or via=&#x27;default&#x27; allows</text>
+<path d="M 994.0 331.0 L 1008.0 331.0" fill="none" stroke="#fb7185" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="1008" y="302" width="228" height="58" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1008" y="302" width="228" height="58" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1016 303.6 L 1228 303.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1020" cy="319.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1029" y="323.5" font-size="10.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">Handler SQL</text>
+<text class="t" x="1029" y="335.2" font-size="7.5" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">org_id predicate where written</text>
+<rect x="40" y="378" width="720" height="66" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="40" y="378" width="720" height="66" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 48 379.6 L 752 379.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="52" cy="395.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="61" y="399.5" font-size="10.0" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">can(key, need) — tenancy.mjs</text>
+<text class="t" x="61" y="411.09999999999997" font-size="7.4" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">admin scope allows everything · read satisfied by read or write · write requires write · default context (no key) is allowed everywhere</text>
+<text class="t" x="61" y="421.9" font-size="7.4" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">POST /api/subjects, /api/projects/connect, /api/orgs, /api/keys require write/admin; approvals need write; reports need read</text>
+<rect x="776" y="378" width="784" height="66" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="776" y="378" width="784" height="66" rx="8" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5" opacity="1.0"/>
+<path d="M 784 379.6 L 1552 379.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="788" cy="395.5" r="3.1" fill="#fbbf24" opacity="0.95"/>
+<text class="t" x="797" y="399.5" font-size="10.0" fill="#fde68a" font-weight="700" text-anchor="left" opacity="1.0">Tenant coverage — uneven (be honest)</text>
+<rect x="1504.1308" y="369" width="46.8692" height="17" rx="8.5" fill="#020617" stroke="#fbbf24" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1527.5654" y="380.6" font-size="7.8" fill="#fbbf24" font-weight="700" text-anchor="middle" opacity="1.0">PARTIAL</text>
+<text class="t" x="797" y="411.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">org-filtered: subjects · incidents · deployments · project · keys · hooks · deliveries · reports · metrics</text>
+<text class="t" x="797" y="421.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">NOT org-filtered: /api/updates · /api/notifications · /api/runs · /api/executions · /api/chats · /api/thread/:id · chat actions</text>
+<text class="t" x="797" y="432.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">THREAT-MODEL residual risk: &#x27;agents are global, not per tenant&#x27;</text>
+<rect x="24" y="476" width="1552" height="268" rx="14" fill="rgba(15,23,42,0.30)" stroke="#fb7185" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="40" y="497" font-size="9.6" fill="#fb7185" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">LAYER 3 · CHANGE CONTROL — NOTHING REACHES PRODUCTION WITHOUT PASSING THESE, ENFORCED IN CODE</text>
+<text class="t" x="1562" y="497" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">pipeline.mjs · warden.mjs · verifier.mjs · herald.mjs · github.mjs</text>
+<rect x="40" y="512" width="294" height="118" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="40" y="512" width="294" height="118" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 48 513.6 L 326 513.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="52" cy="529.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="61" y="533.5" font-size="10.3" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">Warden · 4 gates</text>
+<text class="t" x="61" y="545.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">forbidden path globs (auth/billing/migrations/.env/…)</text>
+<text class="t" x="61" y="555.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">secret patterns in added lines</text>
+<text class="t" x="61" y="566.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">package.json / lockfile change → block</text>
+<text class="t" x="61" y="577.1" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">&gt; 40 changed lines or &gt; 3 files → block</text>
+<text class="t" x="61" y="587.8" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">fail-closed: any finding blocks</text>
+<text class="t" x="48" y="646" font-size="7.2" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">↳ warden.mjs</text>
+<path d="M 334.0 571.0 L 348.0 571.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="348" y="512" width="294" height="118" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="348" y="512" width="294" height="118" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 356 513.6 L 634 513.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="360" cy="529.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="369" y="533.5" font-size="10.3" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">Verifier · tests</text>
+<text class="t" x="369" y="545.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">fresh shallow clone · apply patch</text>
+<text class="t" x="369" y="555.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">run subject test_cmds (each 180 s)</text>
+<text class="t" x="369" y="566.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no command / non-zero = fail</text>
+<text class="t" x="369" y="577.1" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">test_cmds declared by subject, never from incident text</text>
+<text class="t" x="356" y="646" font-size="7.2" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">↳ verifier.mjs</text>
+<path d="M 642.0 571.0 L 656.0 571.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="656" y="512" width="294" height="118" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="656" y="512" width="294" height="118" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 664 513.6 L 942 513.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="668" cy="529.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="677" y="533.5" font-size="10.3" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">GitHub · write limits</text>
+<text class="t" x="677" y="545.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">assertNotBase() throws on base branch</text>
+<text class="t" x="677" y="555.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no merge function exists in code</text>
+<text class="t" x="677" y="566.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">one branch + one PR per incident</text>
+<text class="t" x="677" y="577.1" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">PR body carries cause, diff, gates</text>
+<text class="t" x="664" y="646" font-size="7.2" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">↳ github.mjs</text>
+<path d="M 950.0 571.0 L 964.0 571.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="964" y="512" width="294" height="118" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="964" y="512" width="294" height="118" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 972 513.6 L 1250 513.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="976" cy="529.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="985" y="533.5" font-size="10.3" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">Approval gate</text>
+<text class="t" x="985" y="545.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">L1/L2 + deploy.prod.auto → pending approval</text>
+<text class="t" x="985" y="555.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">approve runs promote(); reject closes</text>
+<text class="t" x="985" y="566.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">L3/L4 auto-promote when prod.auto</text>
+<text class="t" x="985" y="577.1" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no naming product: no approval = no prod</text>
+<text class="t" x="972" y="646" font-size="7.2" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">↳ pipeline.mjs · server.mjs</text>
+<path d="M 1258.0 571.0 L 1272.0 571.0" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d10-ar-fb7185))"/>
+<rect x="1272" y="512" width="294" height="118" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1272" y="512" width="294" height="118" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1280 513.6 L 1558 513.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1284" cy="529.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="1293" y="533.5" font-size="10.3" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">Herald · release gates</text>
+<text class="t" x="1293" y="545.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">health gate ≤ 25 s on target</text>
+<text class="t" x="1293" y="555.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">canary replay with latency budget</text>
+<text class="t" x="1293" y="566.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">any failure → rollback to .prev</text>
+<text class="t" x="1293" y="577.1" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">production rollback is automatic</text>
+<text class="t" x="1280" y="646" font-size="7.2" fill="#fb7185" font-weight="400" text-anchor="start" opacity="1.0">↳ herald.mjs</text>
+<rect x="40" y="666" width="1520" height="62" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="40" y="666" width="1520" height="62" rx="8" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.5" opacity="1.0"/>
+<path d="M 48 667.6 L 1552 667.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="52" cy="683.5" r="3.1" fill="#fbbf24" opacity="0.95"/>
+<text class="t" x="61" y="687.5" font-size="10.2" fill="#fde68a" font-weight="700" text-anchor="left" opacity="1.0">Kill switch — the manual override  ·  POST /api/swarm/writes {on:false}  ·  persisted in settings.writes  ·  restored into SWARM_WRITES at boot</text>
+<rect x="1499.4352" y="657" width="51.5648" height="17" rx="8.5" fill="#020617" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1525.2176" y="668.6" font-size="7.8" fill="#4ade80" font-weight="700" text-anchor="middle" opacity="1.0">ENFORCED</text>
+<text class="t" x="61" y="699.3000000000001" font-size="7.6" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">orchestrator.run() refuses before any branch when SWARM_WRITES=0 · autopilot skips when not &#x27;1&#x27; · skills/skills_md cannot add tools; forbidden skill tools (deploy, merge, release, rotate-key, delete-data) rejected at testSkill()</text>
+<rect x="24" y="758" width="1552" height="172" rx="14" fill="rgba(15,23,42,0.30)" stroke="#a78bfa" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="40" y="779" font-size="9.6" fill="#a78bfa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">LAYER 4 · AUDIT TRAIL &amp; DATA PROTECTION</text>
+<text class="t" x="1562" y="779" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">what is written down, and what is not</text>
+<rect x="40" y="794" width="294" height="84" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="40" y="794" width="294" height="84" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 48 795.6 L 326 795.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="52" cy="811.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="61" y="815.5" font-size="10.0" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">incident_steps</text>
+<text class="t" x="61" y="827.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">every action, refusal, transition</text>
+<text class="t" x="61" y="837.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">approval, deploy, rollback</text>
+<rect x="348" y="794" width="294" height="84" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="348" y="794" width="294" height="84" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 356 795.6 L 634 795.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="360" cy="811.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="369" y="815.5" font-size="10.0" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">runs · llm_calls</text>
+<text class="t" x="369" y="827.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">tokens, ms, ok, cost</text>
+<text class="t" x="369" y="837.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">verbatim prompt + response</text>
+<rect x="656" y="794" width="294" height="84" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="656" y="794" width="294" height="84" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 664 795.6 L 942 795.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="668" cy="811.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="677" y="815.5" font-size="10.0" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">Webhook signing</text>
+<text class="t" x="677" y="827.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">sha256=HMAC(secret, raw body)</text>
+<text class="t" x="677" y="837.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">x-swarm-signature header</text>
+<rect x="964" y="794" width="294" height="84" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="964" y="794" width="294" height="84" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 972 795.6 L 1250 795.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="976" cy="811.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="985" y="815.5" font-size="10.0" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">Secrets hygiene</text>
+<text class="t" x="985" y="827.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">api_keys: hash only, prefix shown</text>
+<text class="t" x="985" y="837.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">webhook secret shown once</text>
+<rect x="1272" y="794" width="294" height="84" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1272" y="794" width="294" height="84" rx="8" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1280 795.6 L 1558 795.6" stroke="#fb7185" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1284" cy="811.5" r="3.1" fill="#fb7185" opacity="0.95"/>
+<text class="t" x="1293" y="815.5" font-size="10.0" fill="#fecdd3" font-weight="700" text-anchor="left" opacity="1.0">GAPS in this snapshot</text>
+<rect x="1477.2616" y="785" width="79.7384" height="17" rx="8.5" fill="#020617" stroke="#fb7185" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1517.1308000000001" y="796.6" font-size="7.8" fill="#fb7185" font-weight="700" text-anchor="middle" opacity="1.0">DOC CLAIM ONLY</text>
+<text class="t" x="1293" y="827.0" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no log-excerpt redaction code</text>
+<text class="t" x="1293" y="837.7" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no 30-day retention job</text>
+<text class="t" x="1293" y="848.4" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">LLM key stored plaintext in settings</text>
+<text class="t" x="1293" y="859.1" font-size="7.3" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">no sessions / rotation / 2FA</text>
+<text class="t" x="40" y="904" font-size="7.9" fill="#fda4af" font-weight="400" text-anchor="start" opacity="1.0">THREAT-MODEL.md claims &#x27;log excerpts are redacted at write and kept 30 days&#x27; — grep of src/ finds no redaction or retention code; log_signatures.sample stores the raw message (≤ 500 chars). Treat the claim as pending.</text>
+<rect x="34" y="962" width="11" height="11" rx="3" fill="rgba(76,5,25,0.55)" stroke="#fb7185" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="51" y="971" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">control / gate</text>
+<rect x="145.4808" y="962" width="11" height="11" rx="3" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="162.4808" y="971" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">enforcement code</text>
+<rect x="267.316" y="962" width="11" height="11" rx="3" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="284.316" y="971" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">audit data</text>
+<rect x="358.08799999999997" y="962" width="11" height="11" rx="3" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="375.08799999999997" y="971" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">opt-in / partial</text>
+<rect x="479.92319999999995" y="962" width="11" height="11" rx="3" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="496.92319999999995" y="971" font-size="8.6" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">implemented</text>
+<text class="t" x="1566" y="970" font-size="8.0" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">status badges: IMPLEMENTED · OPT-IN (env) · PARTIAL (scope) · GAP</text>
+</svg>

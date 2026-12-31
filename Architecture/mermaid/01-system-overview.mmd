@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph C["Clients"]
+    B["Operator browser · 15 static pages"]; K["API / CLI clients · swk_ / x-swarm-token"]
+  end
+  subgraph P["HEALIX · one Node.js process (swarm)"]
+    H["HTTP server · server.mjs · :3300"]
+    S["Sentinel loop · 60 s"]; W["Worker pool ×2"]; A["Autopilot · 15 min, opt-in"]
+    AG["Agent modules: Cartographer · Surgeon · Warden · Verifier · Herald · Tracer ..."]
+    D["db.mjs · pg Pool (max 4, 5 s timeout)"]
+  end
+  PG[("PostgreSQL swarm_local · 26 tables")]
+  subgraph E["External surfaces"]
+    L["LLM provider"]; G["GitHub API"]; PR["Connected projects (health URLs)"]; WH["Webhook subscribers"]; T["Staging / production targets"]
+  end
+  B -->|HTTP :3300| H; K -->|Bearer swk_| H
+  H --> AG; S --> AG; W --> AG; A --> AG; AG --> D --> PG
+  AG -->|HTTPS| L; AG -->|REST| G; S -->|GET probes| PR; AG -->|HMAC POST| WH; AG -->|health + canary| T

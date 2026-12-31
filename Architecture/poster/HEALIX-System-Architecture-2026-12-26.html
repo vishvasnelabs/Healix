@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEALIX — System architecture poster · 2026-12-26</title>
+<style>
+  html,body{margin:0;padding:0;background:#EEF2F7}
+  .sheet{max-width:2400px;margin:0 auto;padding:0}
+  svg{display:block;width:100%;height:auto}
+  @media print{
+    @page{size:25in 17.5in;margin:0}
+    html,body{background:#F7F9FC}
+    .sheet{max-width:none;margin:0;padding:0}
+    svg{width:2400px;height:1680px}
+  }
+</style></head>
+<body><div class="sheet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1680" width="2400" height="1680" role="img" aria-label="HEALIX system architecture poster">
+<defs>
+<marker id="ar-4d7fc4" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4D7FC4"/></marker>
+<marker id="ar-2f9e8d" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F9E8D"/></marker>
+<marker id="ar-8067d6" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8067D6"/></marker>
+<marker id="ar-d28a28" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D28A28"/></marker>
+<marker id="ar-8a6a2c" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A6A2C"/></marker>
+<marker id="ar-64748b" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+</defs>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');text{font-kerning:normal}</style>
+<rect x="0" y="0" width="2400" height="1680" fill="#F7F9FC"/>
+<text x="44" y="60" font-family="'Inter', system-ui, sans-serif" font-size="10.4" font-weight="700" fill="#2458C6" text-anchor="start" letter-spacing="0.16em" opacity="1.0">HEALIX  ·  SELF-HEALING AI SWARM</text>
+<text x="42" y="112" font-family="'Space Grotesk', Inter, sans-serif" font-size="55" font-weight="700" fill="#0B2545" text-anchor="start" opacity="1.0">System architecture</text>
+<text x="44" y="136" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">Every component, store, model and control in one view. Detailed diagrams 01–12 in HEALIX-Architecture-2026-12-26.html explain each band.</text>
+<line x1="44" y1="148" x2="2356" y2="148" stroke="#2E5FD1" stroke-width="2"/>
+<text x="1598" y="40" font-family="'Inter', system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="0.14em" opacity="1.0">KEY</text>
+<rect x="1598" y="50" width="12" height="12" rx="3.2" fill="#EAF1FB" stroke="#3B6FB6" stroke-width="1.3" opacity="1.0"/>
+<text x="1616" y="60" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">client / console</text>
+<rect x="1790" y="50" width="12" height="12" rx="3.2" fill="#FFFFFF" stroke="#3B6FB6" stroke-width="1.3" opacity="1.0"/>
+<text x="1808" y="60" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">service module</text>
+<rect x="1982" y="50" width="12" height="12" rx="3.2" fill="#EAF1FB" stroke="#3B6FB6" stroke-width="1.3" opacity="1.0" stroke-dasharray="4 3"/>
+<text x="2000" y="60" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">background loop</text>
+<rect x="2174" y="50" width="12" height="12" rx="3.2" fill="#F2EEFC" stroke="#6D5BD0" stroke-width="1.3" opacity="1.0"/>
+<text x="2192" y="60" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">agent module</text>
+<rect x="1598" y="73" width="12" height="12" rx="3.2" fill="#F2EEFC" stroke="#6D5BD0" stroke-width="1.3" opacity="1.0" stroke-dasharray="4 3"/>
+<text x="1616" y="83" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">LLM / external model</text>
+<rect x="1790" y="73" width="12" height="12" rx="3.2" fill="#E8F5EE" stroke="#2F855A" stroke-width="1.3" opacity="1.0"/>
+<text x="1808" y="83" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">PostgreSQL</text>
+<rect x="1982" y="73" width="12" height="12" rx="3.2" fill="#E7F3F3" stroke="#2C7A7B" stroke-width="1.3" opacity="1.0"/>
+<text x="2000" y="83" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">audit / ledger</text>
+<rect x="2174" y="73" width="12" height="12" rx="3.2" fill="#F5F6F8" stroke="#6B7280" stroke-width="1.3" opacity="1.0" stroke-dasharray="4 3"/>
+<text x="2192" y="83" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">external / host tool</text>
+<rect x="1598" y="96" width="12" height="12" rx="3.2" fill="#FDF3E4" stroke="#B7791F" stroke-width="1.3" opacity="1.0"/>
+<text x="1616" y="106" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">human / approval</text>
+<rect x="1790" y="96" width="12" height="12" rx="3.2" fill="#FDECEC" stroke="#C0392B" stroke-width="1.3" opacity="1.0"/>
+<text x="1808" y="106" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">failure / stop</text>
+<rect x="1982" y="96" width="12" height="12" rx="3.2" fill="#E8F5EE" stroke="#2F855A" stroke-width="1.3" opacity="1.0"/>
+<text x="2000" y="106" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">success</text>
+<rect x="2174" y="96" width="12" height="12" rx="3.2" fill="#F5F6F8" stroke="#94A3B8" stroke-width="1.3" opacity="1.0"/>
+<text x="2192" y="106" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#4B5563" text-anchor="start" opacity="1.0">config / setting</text>
+<text x="2356" y="132" font-family="'Inter', system-ui, sans-serif" font-size="7.8" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">Colour is never the only signal: shape, label and dash carry the meaning too.</text>
+<rect x="44" y="156" width="384" height="310" rx="10" fill="#F1F6FE" stroke="#4D7FC4" stroke-width="1.5" opacity="1.0"/>
+<rect x="56" y="166" width="23" height="23" rx="6" fill="#2E5FD1" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="67.5" y="182.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">A</text>
+<text x="87" y="182.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#1D3F86" text-anchor="start" letter-spacing="0.045em" opacity="1.0">CLIENTS &amp; ENTRY POINTS</text>
+<text x="416" y="181.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">all requests are plain HTTP</text>
+<rect x="58" y="206" width="356" height="58" rx="8" fill="#FFF4E6" stroke="#D08A3C" stroke-width="1.4" opacity="1.0"/>
+<text x="236.0" y="230.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4506" text-anchor="middle" opacity="1.0">Operator browser</text>
+<text x="236.0" y="245.18675000000002" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">15 static console pages · shell.css · app.js · plain fetch()</text>
+<circle cx="73" cy="204" r="4.2" fill="#FFFFFF" stroke="#C56A12" stroke-width="1.7"/>
+<rect x="58" y="274" width="356" height="58" rx="8" fill="#FFF4E6" stroke="#D08A3C" stroke-width="1.4" opacity="1.0"/>
+<text x="236.0" y="298.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4506" text-anchor="middle" opacity="1.0">API / CLI clients</text>
+<text x="236.0" y="313.18674999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">curl · scripts · CI · Bearer swk_ · x-swarm-token</text>
+<circle cx="73" cy="272" r="4.2" fill="#FFFFFF" stroke="#C56A12" stroke-width="1.7"/>
+<rect x="58" y="346" width="356" height="56" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="236.0" y="369.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">Optional HTTP Basic</text>
+<text x="236.0" y="384.18674999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">SWARM_UI_USER / SWARM_UI_PASS — unset ⇒ console open on loopback</text>
+<text x="58" y="424" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">No SPA framework and no build step. server.listen(PORT, &#x27;127.0.0.1&#x27;); the live host sits</text>
+<text x="58" y="434.6" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">behind a reverse proxy.</text>
+<rect x="446" y="156" width="884" height="292" rx="10" fill="#F1F6FE" stroke="#4D7FC4" stroke-width="1.5" opacity="1.0"/>
+<rect x="458" y="166" width="23" height="23" rx="6" fill="#2E5FD1" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="469.5" y="182.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">B</text>
+<text x="489" y="182.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#1D3F86" text-anchor="start" letter-spacing="0.045em" opacity="1.0">HTTP API &amp; REQUEST PATH</text>
+<text x="1318" y="181.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">server.mjs · one file holds every route</text>
+<rect x="460" y="204" width="163" height="82" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="541.5" y="230.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">HTTP server</text>
+<text x="541.5" y="244.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">node:http · 127.0.0.1:3300 · body</text>
+<text x="541.5" y="255.18675000000002" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">≤ 1 MB · server.mjs (~1 142</text>
+<text x="541.5" y="265.53725000000003" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">lines)</text>
+<rect x="633" y="204" width="163" height="82" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="714.5" y="230.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">basicOk()</text>
+<text x="714.5" y="244.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">UI creds or Bearer swk_ pass ·</text>
+<text x="714.5" y="255.18675000000002" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">/api/health is open · 401 +</text>
+<text x="714.5" y="265.53725000000003" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">WWW-Authenticate</text>
+<rect x="806" y="204" width="163" height="82" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="887.5" y="235.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">contextFor()</text>
+<text x="887.5" y="250.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">swk_ key → org + scopes · no key</text>
+<text x="887.5" y="260.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">→ first org, via=&#x27;default&#x27;</text>
+<rect x="979" y="204" width="163" height="82" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="1060.5" y="230.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">scope(need)</text>
+<text x="1060.5" y="244.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">read / write / admin · default</text>
+<text x="1060.5" y="255.18675000000002" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">context bypasses · REQUIRE_AUTH</text>
+<text x="1060.5" y="265.53725000000003" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">gate is optional</text>
+<rect x="1152" y="204" width="163" height="82" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="1233.5" y="235.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">Route handler</text>
+<text x="1233.5" y="250.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">46 literal + 13 regex branches ·</text>
+<text x="1233.5" y="260.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">JSON no-store · 15 static pages</text>
+<path d="M 623.0 245.0 L 633.0 245.0" fill="none" stroke="#4D7FC4" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-4d7fc4)"/>
+<path d="M 796.0 245.0 L 806.0 245.0" fill="none" stroke="#4D7FC4" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-4d7fc4)"/>
+<path d="M 969.0 245.0 L 979.0 245.0" fill="none" stroke="#4D7FC4" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-4d7fc4)"/>
+<path d="M 1142.0 245.0 L 1152.0 245.0" fill="none" stroke="#4D7FC4" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-4d7fc4)"/>
+<rect x="460" y="298" width="278" height="66" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="599.0" y="316.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">REST API groups × 11</text>
+<text x="599.0" y="330.83624999999995" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">system · projects · incidents · chat · agents/skills · tasks</text>
+<text x="599.0" y="341.18674999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">· deploy + approvals · settings · tenancy · webhooks ·</text>
+<text x="599.0" y="351.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">triggers</text>
+<rect x="749" y="298" width="278" height="66" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="888.0" y="321.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">Console · 15 static pages</text>
+<text x="888.0" y="336.01149999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">index · projects · project · connect · chat · problems ·</text>
+<text x="888.0" y="346.36199999999997" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">incident · approvals · tasks · staging · settings · agents</text>
+<rect x="1038" y="298" width="278" height="66" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="1177.0" y="321.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">Token-gated internals (auth())</text>
+<text x="1177.0" y="336.01149999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">probe · logs/scan · index · diagnose · patch · orchestrate ·</text>
+<text x="1177.0" y="346.36199999999997" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">deploy · promote · rollback</text>
+<text x="460" y="386" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">Order in server.mjs: /api/health → basicOk() → SWARM_REQUIRE_AUTH (opt-in) → contextFor() → scope() → handler. swk_ keys are sha256-hashed and shown once. A keyless loopback call falls back to the first org</text>
+<text x="460" y="396.8" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">(via=&#x27;default&#x27;) and bypasses scope(); many POSTs also check x-swarm-token (auth()).</text>
+<rect x="446" y="460" width="884" height="316" rx="10" fill="#F0FBF8" stroke="#2F9E8D" stroke-width="1.5" opacity="1.0"/>
+<rect x="458" y="470" width="23" height="23" rx="6" fill="#12897A" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="469.5" y="486.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">C</text>
+<text x="489" y="486.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#11625A" text-anchor="start" letter-spacing="0.045em" opacity="1.0">DETECTION &amp; TELEMETRY</text>
+<text x="1318" y="485.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">timers inside the same process · not separate services</text>
+<rect x="460" y="508" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="563.0" y="536.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">1 · Sentinel tick</text>
+<text x="563.0" y="550.8362500000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">every 60 s · SWARM_EVERY_MS · first tick +3</text>
+<text x="563.0" y="561.1867500000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">s · SWARM_PROBE=0 disables · manual POST</text>
+<text x="563.0" y="571.5372500000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">/api/probe</text>
+<rect x="676" y="508" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="779.0" y="541.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">2 · runCheck() per check</text>
+<text x="779.0" y="556.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">status → marker → latency precedence ·</text>
+<text x="779.0" y="566.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">abort timeout = 3× latency budget</text>
+<rect x="892" y="508" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="995.0" y="536.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">3 · slo_samples + incident</text>
+<text x="995.0" y="550.8362500000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">fingerprint sha1(slug|kind|title) ·</text>
+<text x="995.0" y="561.1867500000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">occurrences++ · probe faults are high</text>
+<text x="995.0" y="571.5372500000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">severity</text>
+<rect x="1108" y="508" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="1211.0" y="541.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">4 · healthy → resolve</text>
+<text x="1211.0" y="556.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">open health / latency incidents with no PR</text>
+<text x="1211.0" y="566.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">close (step &#x27;resolved&#x27;)</text>
+<path d="M 666.0 551.0 L 676.0 551.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<path d="M 882.0 551.0 L 892.0 551.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<path d="M 1098.0 551.0 L 1108.0 551.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<rect x="460" y="608" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="563.0" y="641.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">5 · journald log scan</text>
+<text x="563.0" y="656.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">journalctl --after-cursor · cursor in</text>
+<text x="563.0" y="666.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">logs_cursor · Linux hosts only</text>
+<rect x="676" y="608" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="779.0" y="641.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">6 · Tracer signature</text>
+<text x="779.0" y="656.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">normalise volatile tokens → sha1 ·</text>
+<text x="779.0" y="666.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">classify() by priority + message</text>
+<rect x="892" y="608" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="995.0" y="641.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">7 · threshold → log incident</text>
+<text x="995.0" y="656.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">default 5 identical · severity medium → L3</text>
+<text x="995.0" y="666.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">· repeats bump occurrences</text>
+<rect x="1108" y="608" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#86D2C5" stroke-width="1.4" opacity="1.0"/>
+<text x="1211.0" y="641.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#11625A" text-anchor="middle" opacity="1.0">8 · settle + reindex (10 min)</text>
+<text x="1211.0" y="656.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">log quiet 15 min → resolved · Indexer →</text>
+<text x="1211.0" y="666.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">repo_files · symbols</text>
+<path d="M 666.0 651.0 L 676.0 651.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<path d="M 882.0 651.0 L 892.0 651.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<path d="M 1098.0 651.0 L 1108.0 651.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<text x="460" y="716" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">Probe faults are high severity (health → L1, latency → L2); log bursts are medium → L3. One fault is one fingerprint (unique with subject_id): occurrences count instead of new rows. Only subjects with log_source</text>
+<text x="460" y="726.8" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">set are scanned — the seeded subjects set log_hint only.</text>
+<rect x="446" y="788" width="884" height="392" rx="10" fill="#F6F3FE" stroke="#8067D6" stroke-width="1.5" opacity="1.0"/>
+<rect x="458" y="798" width="23" height="23" rx="6" fill="#6D4BD1" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="469.5" y="814.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">D</text>
+<text x="489" y="814.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#4C2F9E" text-anchor="start" letter-spacing="0.045em" opacity="1.0">DIAGNOSIS &amp; PATCH PIPELINE</text>
+<text x="1318" y="813.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">one incident · one suspect file · one changed line</text>
+<rect x="460" y="834" width="163" height="112" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="541.5" y="870.474" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">1 · Cartographer</text>
+<text x="541.5" y="884.6610000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">stack frame → file → symbol → git</text>
+<text x="541.5" y="895.0115000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">blame · confidence 0.05–0.95 ·</text>
+<text x="541.5" y="905.3620000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">floor 0.55 · writes hypothesis +</text>
+<text x="541.5" y="915.7125000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">steps</text>
+<rect x="633" y="834" width="163" height="112" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="714.5" y="875.6492499999999" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">2 · Surgeon</text>
+<text x="714.5" y="889.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">recipe optional-array, else LLM</text>
+<text x="714.5" y="900.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">JSON find/replace · find matches</text>
+<text x="714.5" y="910.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">exactly once · writes llm_calls</text>
+<rect x="806" y="834" width="163" height="112" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="887.5" y="870.474" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">3 · Warden · 4 gates</text>
+<text x="887.5" y="884.6610000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">forbidden paths · secrets in</text>
+<text x="887.5" y="895.0115000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">added lines · dependency /</text>
+<text x="887.5" y="905.3620000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">lockfile edits · &gt; 40 lines or &gt;</text>
+<text x="887.5" y="915.7125000000001" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">3 files</text>
+<rect x="979" y="834" width="163" height="112" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1060.5" y="875.6492499999999" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">4 · Verifier</text>
+<text x="1060.5" y="889.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">fresh shallow clone → apply patch</text>
+<text x="1060.5" y="900.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">→ test_cmds via /bin/sh (180 s) ·</text>
+<text x="1060.5" y="910.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">no command = not a pass</text>
+<rect x="1152" y="834" width="163" height="112" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1233.5" y="875.6492499999999" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">5 · GitHub client</text>
+<text x="1233.5" y="889.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">branch swarm/incident-&lt;id8&gt; ·</text>
+<text x="1233.5" y="900.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">putFile · openPR · assertNotBase</text>
+<text x="1233.5" y="910.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">· never merges</text>
+<path d="M 623.0 890.0 L 633.0 890.0" fill="none" stroke="#8067D6" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<path d="M 796.0 890.0 L 806.0 890.0" fill="none" stroke="#8067D6" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<path d="M 969.0 890.0 L 979.0 890.0" fill="none" stroke="#8067D6" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<path d="M 1142.0 890.0 L 1152.0 890.0" fill="none" stroke="#8067D6" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<text x="460" y="968" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#6B7280" text-anchor="start" letter-spacing="0.05em" opacity="1.0">STOP CONDITIONS — EVERY ONE IS WRITTEN TO incident_steps</text>
+<rect x="460" y="976" width="163" height="40" rx="8" fill="#FFF8F7" stroke="#EFA29A" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="541.5" y="993.12" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="700" fill="#8E241B" text-anchor="middle" opacity="1.0">confidence &lt; floor →</text>
+<text x="541.5" y="1002.88" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="700" fill="#8E241B" text-anchor="middle" opacity="1.0">needs_human</text>
+<rect x="633" y="976" width="163" height="40" rx="8" fill="#FFF8F7" stroke="#EFA29A" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="714.5" y="998.0" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="700" fill="#8E241B" text-anchor="middle" opacity="1.0">Warden block → blocked</text>
+<rect x="806" y="976" width="163" height="40" rx="8" fill="#FFF8F7" stroke="#EFA29A" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="887.5" y="998.0" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="700" fill="#8E241B" text-anchor="middle" opacity="1.0">tests fail → tests_failed</text>
+<rect x="979" y="976" width="163" height="40" rx="8" fill="#FFF8F7" stroke="#EFA29A" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="1060.5" y="998.0" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="700" fill="#8E241B" text-anchor="middle" opacity="1.0">SWARM_WRITES=0 → refused</text>
+<rect x="1152" y="976" width="163" height="40" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="1233.5" y="998.0" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">PR opens → human review</text>
+<rect x="460" y="1034" width="856" height="52" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="888.0" y="1055.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Shared audit across every step</text>
+<text x="888.0" y="1070.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">incident_steps (actions + refusals) · runs (tokens, ms, ok, cost) · llm_calls (verbatim prompt + response) · incidents.hypothesis / patch / pr_url / branch</text>
+<text x="460" y="1108" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">Diagnosis never guesses: an ambiguous path resolves nothing, confidence stays ≤ 0.20 and no proposal is made. Warden is a pure function and fails closed. The kill switch is checked by orchestrator.run() before a</text>
+<text x="460" y="1118.6" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">branch exists. A fix may never touch auth, billing, migrations, .env, session, secrets or tenancy paths.</text>
+<rect x="446" y="1192" width="884" height="290" rx="10" fill="#FFFAF0" stroke="#D28A28" stroke-width="1.5" opacity="1.0"/>
+<rect x="458" y="1202" width="23" height="23" rx="6" fill="#C2760C" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="469.5" y="1218.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">E</text>
+<text x="489" y="1218.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#8A4B07" text-anchor="start" letter-spacing="0.045em" opacity="1.0">DELIVERY, APPROVALS &amp; PRODUCTION</text>
+<text x="1318" y="1217.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">staging is automatic · production is gated</text>
+<rect x="460" y="1238" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="563.0" y="1271.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">1 · pipeline.mjs</text>
+<text x="563.0" y="1286.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">diagnose → propose → gate → verify → PR →</text>
+<text x="563.0" y="1296.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">auto-stage when a deploy manifest exists</text>
+<rect x="676" y="1238" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="779.0" y="1266.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">2 · Herald · staging deploy</text>
+<text x="779.0" y="1280.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">tarball or rsync copy → build headroom</text>
+<text x="779.0" y="1291.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">check → .prev swap → restart → health 25 s</text>
+<text x="779.0" y="1301.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">→ canary</text>
+<rect x="892" y="1238" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="995.0" y="1271.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">3 · deployments row</text>
+<text x="995.0" y="1286.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">status · canary · health_ms · error · any</text>
+<text x="995.0" y="1296.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">failure → rollback .prev + restart</text>
+<rect x="1108" y="1238" width="206" height="86" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="1211.0" y="1271.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">4 · Approval — L1 / L2 only</text>
+<text x="1211.0" y="1286.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">pending row when deploy.prod.auto · approve</text>
+<text x="1211.0" y="1296.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">→ promote() · reject → closed</text>
+<path d="M 666.0 1281.0 L 676.0 1281.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<path d="M 882.0 1281.0 L 892.0 1281.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<path d="M 1098.0 1281.0 L 1108.0 1281.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<rect x="460" y="1340" width="206" height="72" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="563.0" y="1361.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">5 · promote()</text>
+<text x="563.0" y="1375.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">requires staging status &#x27;deployed&#x27; ·</text>
+<text x="563.0" y="1386.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">deploy.prod {target_dir, unit, health,</text>
+<text x="563.0" y="1396.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">source}</text>
+<rect x="676" y="1340" width="206" height="72" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="779.0" y="1366.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">6 · deploy(env=production)</text>
+<text x="779.0" y="1381.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">same swap → restart → health → canary gates</text>
+<text x="779.0" y="1391.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">· deployments row env=production</text>
+<rect x="892" y="1340" width="206" height="72" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="995.0" y="1366.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1E5A3F" text-anchor="middle" opacity="1.0">7 · promoted</text>
+<text x="995.0" y="1381.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">incident → verifying · step &#x27;promoted&#x27; ·</text>
+<text x="995.0" y="1391.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">webhook</text>
+<rect x="1108" y="1340" width="206" height="72" rx="8" fill="#FFF8F7" stroke="#EFA29A" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="1211.0" y="1366.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8E241B" text-anchor="middle" opacity="1.0">8 · production fail</text>
+<text x="1211.0" y="1381.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">auto rollback to previous build ·</text>
+<text x="1211.0" y="1391.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">rolled_back</text>
+<path d="M 666.0 1376.0 L 676.0 1376.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<path d="M 882.0 1376.0 L 892.0 1376.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<path d="M 1098.0 1376.0 L 1108.0 1376.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<path d="M 901.0 1324.0 L 901.0 1333.0 L 563.0 1333.0 L 563.0 1340.0" fill="none" stroke="#8A6A2C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8a6a2c)"/>
+<text x="732" y="1330" font-family="'Inter', system-ui, sans-serif" font-size="6.8" font-weight="600" fill="#7A5B1E" text-anchor="middle" opacity="1.0">approved → promote()</text>
+<text x="460" y="1432" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">Staging runs automatically when the subject has a deploy manifest and SWARM_AUTO_STAGE ≠ &#x27;0&#x27;. Production auto-promotes only for L3/L4 with deploy.prod.auto === true; L1/L2 always wait for an approval row. Both paths</text>
+<text x="460" y="1442.6" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">roll back automatically on a failed health gate or canary.</text>
+<rect x="1348" y="156" width="1008" height="366" rx="10" fill="#F6F3FE" stroke="#8067D6" stroke-width="1.5" opacity="1.0"/>
+<rect x="1360" y="166" width="23" height="23" rx="6" fill="#6D4BD1" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="1371.5" y="182.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">F</text>
+<text x="1391" y="182.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#4C2F9E" text-anchor="start" letter-spacing="0.045em" opacity="1.0">ORCHESTRATION, AUTONOMY &amp; WORKERS</text>
+<text x="2344" y="181.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">one coordinator · agents are rows + modules, never services</text>
+<rect x="1364" y="202" width="318" height="100" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1523.0" y="232.474" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Orchestrator — the only decider</text>
+<text x="1523.0" y="246.661" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">plan() → ordered steps + budget · run() enforces the 24-step ceiling</text>
+<text x="1523.0" y="257.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">· transition() via state.mjs · calls diagnose() + patchIncident() ·</text>
+<text x="1523.0" y="267.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">ensureSpecialist() · applySkill() · writes a &#x27;refused&#x27; step on</text>
+<text x="1523.0" y="277.7125" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">refusal</text>
+<rect x="1693" y="202" width="318" height="100" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1852.0" y="237.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">State machine · state.mjs</text>
+<text x="1852.0" y="251.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">open → diagnosing → patching → verifying → staged → released (human</text>
+<text x="1852.0" y="262.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">only) / rolled_back · guards: has_budget · actionable · gate_cleared</text>
+<text x="1852.0" y="272.53725000000003" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">· tests_green · refusals recorded</text>
+<rect x="2022" y="202" width="318" height="100" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="2181.0" y="237.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Autopilot — opt-in timer</text>
+<text x="2181.0" y="251.83625" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">SWARM_AUTOPILOT=1 · every 15 min · limit 2 open incidents · skip</text>
+<text x="2181.0" y="262.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">confidence &lt; 0.55 · requires SWARM_WRITES=1 · calls diagnose() +</text>
+<text x="2181.0" y="272.53725000000003" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">patchIncident()</text>
+<rect x="1364" y="314" width="318" height="100" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1523.0" y="349.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Worker pool × SWARM_WORKERS</text>
+<text x="1523.0" y="363.83624999999995" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">default 2 · claim(): UPDATE tasks … FOR UPDATE SKIP LOCKED · up to 8</text>
+<text x="1523.0" y="374.18674999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">LLM steps · delegate / report via agent_messages · heartbeat ·</text>
+<text x="1523.0" y="384.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">requeue stale</text>
+<rect x="1693" y="314" width="318" height="100" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1852.0" y="349.64925" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Agent factory · factory.mjs</text>
+<text x="1852.0" y="363.83624999999995" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">createAgent → T0 · probation 10 runs · ≥70% accuracy and ≥10 correct</text>
+<text x="1852.0" y="374.18674999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">→ T1 · ≥20 runs below 70% → retired · spawn depth ≤ 2 ·</text>
+<text x="1852.0" y="384.53725" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">auto-specialists per log-&lt;sig&gt;</text>
+<rect x="2022" y="314" width="318" height="100" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="2181.0" y="354.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Skills — learned runbooks</text>
+<text x="2181.0" y="369.01149999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">draft → tested → active · needs steps + assertions + rollback ·</text>
+<text x="2181.0" y="379.36199999999997" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">forbidden tools: deploy · merge · release · rotate-key · delete-data</text>
+<rect x="1364" y="426" width="976" height="64" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1852.0" y="453.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Chat &amp; tasks — the human interface to agents</text>
+<text x="1852.0" y="468.18674999999996" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">POST /api/chat: 5 allowed actions — check_everything · list_problems · diagnose_incident · assign_task · create_agent · LLM JSON reply or rule fallback · tasks are claimed by the worker pool</text>
+<text x="1364" y="508" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="500" fill="#5B6573" text-anchor="start" opacity="1.0">No agent-to-agent RPC exists: Orchestrator and pipeline call module functions in-process, and every action lands in incident_steps.</text>
+<path d="M 1364.0 252.0 L 1339.0 252.0 L 1339.0 862.0 L 1331.0 862.0" fill="none" stroke="#8067D6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<text x="1334" y="852" font-family="'Inter', system-ui, sans-serif" font-size="6.8" font-weight="600" fill="#6D4BD1" text-anchor="end" opacity="1.0">run()</text>
+<path d="M 1650.0 302.0 L 1650.0 309.0 L 1860.0 309.0 L 1860.0 314.0" fill="none" stroke="#8067D6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 2" marker-end="url(#ar-8067d6)"/>
+<rect x="1348" y="534" width="1008" height="232" rx="10" fill="#F6F3FE" stroke="#8067D6" stroke-width="1.5" opacity="1.0"/>
+<rect x="1360" y="544" width="23" height="23" rx="6" fill="#6D4BD1" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="1371.5" y="560.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">G</text>
+<text x="1391" y="560.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#4C2F9E" text-anchor="start" letter-spacing="0.045em" opacity="1.0">AGENT ROSTER — NINE SEEDED AGENTS</text>
+<text x="2344" y="559.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">rows in agents · persona · tier · accuracy</text>
+<rect x="1364" y="580" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1457.5" y="598" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Orchestrator</text>
+<text x="1457.5" y="611" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Lead · T2</text>
+<text x="1457.5" y="624.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">decomposes, delegates, enforces budget &amp;</text>
+<text x="1457.5" y="633.2" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">policy</text>
+<rect x="1561" y="580" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1654.5" y="598" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Sentinel</text>
+<text x="1654.5" y="611" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Watchdog · T2</text>
+<text x="1654.5" y="624.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">probes every subject, opens incidents</text>
+<rect x="1758" y="580" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1851.5" y="598" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Tracer</text>
+<text x="1851.5" y="611" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Forensics · T1</text>
+<text x="1851.5" y="624.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">normalises logs, clusters stack traces</text>
+<rect x="1955" y="580" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="2048.5" y="598" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Cartographer</text>
+<text x="2048.5" y="611" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Mapper · T1</text>
+<text x="2048.5" y="624.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">failure → file, function, commit</text>
+<rect x="2152" y="580" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="2245.5" y="598" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Surgeon</text>
+<text x="2245.5" y="611" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Fixer · T1</text>
+<text x="2245.5" y="624.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">writes the patch on a branch</text>
+<rect x="1364" y="656" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1457.5" y="674" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Warden</text>
+<text x="1457.5" y="687" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Security · T1</text>
+<text x="1457.5" y="700.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">gates any patch before verification</text>
+<rect x="1561" y="656" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1654.5" y="674" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Verifier</text>
+<text x="1654.5" y="687" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Prover · T1</text>
+<text x="1654.5" y="700.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">runs acceptance suites in a clean clone</text>
+<rect x="1758" y="656" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0"/>
+<text x="1851.5" y="674" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Herald</text>
+<text x="1851.5" y="687" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Release · T1</text>
+<text x="1851.5" y="700.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">stages, canaries, rolls back, promotes</text>
+<rect x="1955" y="656" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="2048.5" y="674" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Archivist</text>
+<text x="2048.5" y="687" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">Memory · T2</text>
+<text x="2048.5" y="700.0" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">keeps the incident ledger — seeded row only</text>
+<rect x="2152" y="656" width="187" height="68" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="2245.5" y="674" font-family="'Inter', system-ui, sans-serif" font-size="10.1" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">Auto-specialists</text>
+<text x="2245.5" y="687" font-family="'Inter', system-ui, sans-serif" font-size="7.7" font-weight="650" fill="#6D4BD1" text-anchor="middle" opacity="1.0">created on demand · T0</text>
+<text x="2245.5" y="700" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">one per unseen log-&lt;sig&gt; fault class</text>
+<text x="1364" y="750" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#5B6573" text-anchor="start" opacity="1.0">Archivist has no module wiring — the ledger tables fulfil its role. Tracer is called inside Sentinel; Warden, Verifier and Herald are called by pipeline.mjs.</text>
+<path d="M 1852.0 522.0 L 1852.0 534.0" fill="none" stroke="#8067D6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<rect x="1348" y="778" width="1008" height="310" rx="10" fill="#F8FAFC" stroke="#98A5B5" stroke-width="1.5" opacity="1.0"/>
+<rect x="1360" y="788" width="23" height="23" rx="6" fill="#64748B" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="1371.5" y="804.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">K</text>
+<text x="1391" y="804.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="0.045em" opacity="1.0">DEPLOYMENT &amp; ENVIRONMENTS</text>
+<text x="2344" y="803.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">documented in README / STAGING.md — not executed here</text>
+<rect x="1364" y="824" width="482" height="92" rx="8" fill="#FFFFFF" stroke="#8FB3E6" stroke-width="1.4" opacity="1.0"/>
+<text x="1605.0" y="860.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#1D3F86" text-anchor="middle" opacity="1.0">Local dev host · this Mac — verified</text>
+<text x="1605.0" y="875.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">Postgres.app 3.0 (PostgreSQL 19) 127.0.0.1:5432 · db swarm_local · user healix · Node monolith</text>
+<text x="1605.0" y="885.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">127.0.0.1:3300 · Code/start-healix.sh · state ~/.local/share/healix-pg · no Docker</text>
+<rect x="1858" y="824" width="482" height="92" rx="8" fill="#FFFFFF" stroke="#C3CDDA" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="2099.0" y="860.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#334155" text-anchor="middle" opacity="1.0">Canonical host — documented, not in archive</text>
+<text x="2099.0" y="875.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">pa: /home/ubuntu/swarm · systemd swarm.service :3300 · live console swarm.orilee.92.60.36.177.sslip.io ·</text>
+<text x="2099.0" y="885.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">Swarm.app Electron :3302 with its own swarm_local</text>
+<rect x="1364" y="926" width="482" height="92" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="1605.0" y="962.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">Rehearsal target · subject.deploy</text>
+<text x="1605.0" y="977.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">local: supervisor.mjs spawns /bin/sh -c start_cmd · or systemd unit (sudo systemctl) · dirs .new / .prev /</text>
+<text x="1605.0" y="987.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">.failed · health 25 s · canary replay</text>
+<rect x="1858" y="926" width="482" height="92" rx="8" fill="#FFFFFF" stroke="#EBC489" stroke-width="1.4" opacity="1.0"/>
+<text x="2099.0" y="967.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#8A4B07" text-anchor="middle" opacity="1.0">Production target · deploy.prod</text>
+<text x="2099.0" y="982.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">only via promote() · staging status must be &#x27;deployed&#x27; · same gates · production rollback is automatic</text>
+<text x="1364" y="1036" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">Seeded local subjects have no deploy manifest, so staging and production are configured but idle here. STAGING.md records measured rollbacks of 2 s (manual) and 15 s (canary contradiction); a build is refused when free -m available &lt; heap + 512</text>
+<text x="1364" y="1046.6" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">MB.</text>
+<rect x="1348" y="1100" width="1008" height="382" rx="10" fill="#F8FAFC" stroke="#98A5B5" stroke-width="1.5" opacity="1.0"/>
+<rect x="1360" y="1110" width="23" height="23" rx="6" fill="#64748B" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="1371.5" y="1126.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">J</text>
+<text x="1391" y="1126.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="0.045em" opacity="1.0">EXTERNAL INTEGRATIONS &amp; HOST TOOLS</text>
+<text x="2344" y="1125.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">outbound HTTPS only — nothing calls in</text>
+<rect x="1364" y="1146" width="482" height="76" rx="8" fill="#FFFFFF" stroke="#B4A2E8" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="1605.0" y="1174.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#4C2F9E" text-anchor="middle" opacity="1.0">LLM provider — OpenAI compatible</text>
+<text x="1605.0" y="1189.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">POST /chat/completions · GET /models · optional x-opencode-session · callers: Surgeon · chat · workers ·</text>
+<text x="1605.0" y="1199.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">Settings test · UNSET locally → rule fallback</text>
+<rect x="1858" y="1146" width="482" height="76" rx="8" fill="#FFFFFF" stroke="#C3CDDA" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="2099.0" y="1179.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#334155" text-anchor="middle" opacity="1.0">GitHub API — api.github.com</text>
+<text x="2099.0" y="1194.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">git refs · contents · pulls · tarball · PAT (SWARM_GITHUB_TOKEN) or GitHub App JWT · never merges a PR</text>
+<rect x="1364" y="1230" width="482" height="76" rx="8" fill="#FFFFFF" stroke="#C3CDDA" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="1605.0" y="1263.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#334155" text-anchor="middle" opacity="1.0">Connected projects</text>
+<text x="1605.0" y="1278.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">HTTP GET health checks + probes · journald on Linux via journalctl · seeded: orilee · openconnector · swarm</text>
+<rect x="1858" y="1230" width="482" height="76" rx="8" fill="#FFFFFF" stroke="#C3CDDA" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="2099.0" y="1258.8245" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#334155" text-anchor="middle" opacity="1.0">Webhook subscribers</text>
+<text x="2099.0" y="1273.0115" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">POST · x-swarm-signature: sha256=HMAC · 1 retry · every attempt logged · events: incident / patch /</text>
+<text x="2099.0" y="1283.362" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">deployment</text>
+<rect x="1364" y="1314" width="482" height="76" rx="8" fill="#FFFFFF" stroke="#C3CDDA" stroke-width="1.4" opacity="1.0" stroke-dasharray="3.5 3"/>
+<text x="1605.0" y="1347.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#334155" text-anchor="middle" opacity="1.0">Staging / production targets</text>
+<text x="1605.0" y="1362.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">health gate 25 s · canary replay GETs · restart: systemctl or local spawn · rollback to .prev</text>
+<rect x="1858" y="1314" width="482" height="76" rx="8" fill="#FFFFFF" stroke="#C3CDDA" stroke-width="1.4" opacity="1.0"/>
+<text x="2099.0" y="1347.99975" font-family="'Inter', system-ui, sans-serif" font-size="10.7" font-weight="700" fill="#334155" text-anchor="middle" opacity="1.0">Host OS tools — execFile</text>
+<text x="2099.0" y="1362.18675" font-family="'Inter', system-ui, sans-serif" font-size="8.15" font-weight="450" fill="#5B6573" text-anchor="middle" opacity="1.0">git · rsync · tar · journalctl · sudo systemctl · free -m · openssl · /bin/sh</text>
+<text x="1364" y="1408" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">Everything outbound is Node fetch() with AbortSignal timeouts; nothing is inbound except HTTP on 127.0.0.1:3300. Credentials are env-only and absent from this archive (SWARM_LLM_*, SWARM_GITHUB_TOKEN, SWARM_NOTIFY_WEBHOOK).</text>
+<rect x="44" y="478" width="384" height="812" rx="10" fill="#F1FAF5" stroke="#3A8F66" stroke-width="1.5" opacity="1.0"/>
+<rect x="56" y="488" width="23" height="23" rx="6" fill="#2A7D54" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="67.5" y="504.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">H</text>
+<text x="87" y="504.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#1E5A3F" text-anchor="start" letter-spacing="0.045em" opacity="1.0">DATA &amp; STORES — POSTGRESQL</text>
+<text x="416" y="503.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">every module imports the same q() pool</text>
+<path d="M 58 528 L 58 590 A 178.0 8 0 0 0 414 590 L 414 528 Z" fill="#FFFFFF" stroke="#3A8F66" stroke-width="1.5"/>
+<ellipse cx="236.0" cy="528" rx="178.0" ry="8" fill="#F1FAF5" stroke="#3A8F66" stroke-width="1.5"/>
+<text x="236.0" y="552" font-family="'Inter', system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1E5A3F" text-anchor="middle" opacity="1.0">PostgreSQL 19 · swarm_local</text>
+<text x="236.0" y="566.0" font-family="'Inter', system-ui, sans-serif" font-size="7.9" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">127.0.0.1:5432 · pool max 4 · statement_timeout 5 s · only shared state across</text>
+<text x="236.0" y="576.4" font-family="'Inter', system-ui, sans-serif" font-size="7.9" font-weight="500" fill="#5B6573" text-anchor="middle" opacity="1.0">restarts</text>
+<rect x="58" y="612" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="70" y="631" font-family="'Inter', system-ui, sans-serif" font-size="9.9" font-weight="700" fill="#1E5A3F" text-anchor="start" opacity="1.0">Tenancy &amp; settings · 5</text>
+<text x="70" y="645" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="450" fill="#334155" text-anchor="start" opacity="1.0">orgs · api_keys · webhooks · webhook_deliveries · settings</text>
+<text x="70" y="657.4" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">key: org_id → orgs · key_hash unique · scopes jsonb · settings.key (&#x27;llm&#x27; | &#x27;writes&#x27;)</text>
+<rect x="58" y="712" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="70" y="731" font-family="'Inter', system-ui, sans-serif" font-size="9.9" font-weight="700" fill="#1E5A3F" text-anchor="start" opacity="1.0">Projects &amp; telemetry · 5</text>
+<text x="70" y="745" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="450" fill="#334155" text-anchor="start" opacity="1.0">subjects · slo_samples · log_signatures · logs_cursor · notifications</text>
+<text x="70" y="757.4" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">subjects: tier · health_url · checks jsonb · deploy jsonb · test_cmds ·</text>
+<text x="70" y="767.0" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">confidence_floor</text>
+<rect x="58" y="812" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="70" y="831" font-family="'Inter', system-ui, sans-serif" font-size="9.9" font-weight="700" fill="#1E5A3F" text-anchor="start" opacity="1.0">Code map · 3</text>
+<text x="70" y="845" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="450" fill="#334155" text-anchor="start" opacity="1.0">repo_files · symbols · index_runs</text>
+<text x="70" y="857.4" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">subject_id → subjects in all three · symbols: file · name · kind · line · route</text>
+<rect x="58" y="912" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="70" y="931" font-family="'Inter', system-ui, sans-serif" font-size="9.9" font-weight="700" fill="#1E5A3F" text-anchor="start" opacity="1.0">Incidents &amp; delivery · 4</text>
+<text x="70" y="945" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="450" fill="#334155" text-anchor="start" opacity="1.0">incidents · incident_steps · deployments · approvals</text>
+<text x="70" y="957.4" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">level GENERATED: L1 high+health · L2 other high · L3 medium · L4 else · occurrences ·</text>
+<text x="70" y="967.0" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">hypothesis · patch</text>
+<rect x="58" y="1012" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="70" y="1031" font-family="'Inter', system-ui, sans-serif" font-size="9.9" font-weight="700" fill="#1E5A3F" text-anchor="start" opacity="1.0">Agents &amp; skills · 3</text>
+<text x="70" y="1045" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="450" fill="#334155" text-anchor="start" opacity="1.0">agents · skills · skill_runs</text>
+<text x="70" y="1057.4" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">agents: tier · accuracy · spawn_depth · skills_md · fault_class · tools jsonb</text>
+<rect x="58" y="1112" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93CDB2" stroke-width="1.4" opacity="1.0"/>
+<text x="70" y="1131" font-family="'Inter', system-ui, sans-serif" font-size="9.9" font-weight="700" fill="#1E5A3F" text-anchor="start" opacity="1.0">Work, runs &amp; transcripts · 6</text>
+<text x="70" y="1145" font-family="'Inter', system-ui, sans-serif" font-size="8.0" font-weight="450" fill="#334155" text-anchor="start" opacity="1.0">runs · llm_calls · chats · tasks · task_steps · agent_messages</text>
+<text x="70" y="1157.4" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">incident_id FK on runs + llm_calls · org_id without FK on chats / tasks /</text>
+<text x="70" y="1167.0" font-family="'Inter', system-ui, sans-serif" font-size="7.3" font-weight="450" fill="#7A8898" text-anchor="start" opacity="1.0">agent_messages</text>
+<text x="58" y="1224" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">26 tables (schema.sql + migrations 001–013) — the brief said 24; information_schema returns</text>
+<text x="58" y="1234.2" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">26. 21 FK constraints, most ON DELETE CASCADE, incident refs SET NULL. No FK on</text>
+<text x="58" y="1244.4" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">approvals.subject_id/incident_id, chats.org_id, tasks.org_id, agent_messages.org_id/task_id.</text>
+<path d="M 1330.0 1300.0 L 1348.0 1300.0" fill="none" stroke="#64748B" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-64748b)"/>
+<path d="M 446.0 556.0 L 429.0 556.0" fill="none" stroke="#2F9E8D" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-2f9e8d)"/>
+<path d="M 446.0 900.0 L 429.0 900.0" fill="none" stroke="#8067D6" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-8067d6)"/>
+<path d="M 446.0 1230.0 L 438.0 1230.0 L 438.0 1272.0 L 429.0 1272.0" fill="none" stroke="#D28A28" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-d28a28)"/>
+<rect x="44" y="1302" width="384" height="180" rx="10" fill="#F8FAFC" stroke="#98A5B5" stroke-width="1.5" opacity="1.0"/>
+<rect x="56" y="1312" width="23" height="23" rx="6" fill="#64748B" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="67.5" y="1328.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">I</text>
+<text x="87" y="1328.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="0.045em" opacity="1.0">CONFIG &amp; DEFAULTS</text>
+<text x="416" y="1327.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">env vars · settings table</text>
+<rect x="58" y="1342.0" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="68" y="1348.0" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_PROBE=0 · probes off</text>
+<rect x="240.0" y="1342.0" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="250.0" y="1348.0" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_TASK_STEPS=8</text>
+<rect x="58" y="1357.2" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="68" y="1363.2" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_EVERY_MS=60000</text>
+<rect x="240.0" y="1357.2" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="250.0" y="1363.2" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">confidence floor 0.55</text>
+<rect x="58" y="1372.4" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="68" y="1378.4" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_WORKERS=2</text>
+<rect x="240.0" y="1372.4" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="250.0" y="1378.4" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">log_threshold 5</text>
+<rect x="58" y="1387.6" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="68" y="1393.6" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_AUTOPILOT unset</text>
+<rect x="240.0" y="1387.6" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="250.0" y="1393.6" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">log quiet 15 min</text>
+<rect x="58" y="1402.8" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="68" y="1408.8" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_WRITES=on · persisted</text>
+<rect x="240.0" y="1402.8" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="250.0" y="1408.8" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_AUTO_STAGE ≠ 0</text>
+<rect x="58" y="1418.0" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="68" y="1424.0" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_MAX_STEPS=24</text>
+<rect x="240.0" y="1418.0" width="5" height="5" rx="1.2" fill="#94A3B8"/>
+<text x="250.0" y="1424.0" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#334155" text-anchor="start" opacity="1.0">SWARM_UI creds unset</text>
+<text x="58" y="1452" font-family="'Inter', system-ui, sans-serif" font-size="7.2" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">settings: llm {url, key, model, models} · writes {on} — saved from the console, restored at</text>
+<text x="58" y="1461.8" font-family="'Inter', system-ui, sans-serif" font-size="7.2" font-weight="450" fill="#5B6573" text-anchor="start" opacity="1.0">boot into process.env.</text>
+<rect x="44" y="1496" width="2312" height="128" rx="10" fill="#FEF4F3" stroke="#D9483F" stroke-width="1.5" opacity="1.0"/>
+<rect x="56" y="1506" width="23" height="23" rx="6" fill="#C0392B" stroke="none" stroke-width="1.4" opacity="1.0"/>
+<text x="67.5" y="1522.5" font-family="'Inter', system-ui, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF" text-anchor="middle" opacity="1.0">L</text>
+<text x="87" y="1522.5" font-family="'Inter', system-ui, sans-serif" font-size="12.4" font-weight="700" fill="#8E241B" text-anchor="start" letter-spacing="0.045em" opacity="1.0">TRUST BOUNDARIES &amp; SECURITY CONTROLS</text>
+<text x="2344" y="1521.5" font-family="'Inter', system-ui, sans-serif" font-size="8.3" font-weight="500" fill="#7A8698" text-anchor="end" font-style="italic" opacity="1.0">gates every write, deploy and outbound action — enforced in code</text>
+<rect x="58" y="1536" width="120.752" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="67" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">HTTP Basic auth — optional</text>
+<rect x="183.752" y="1536" width="120.752" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="192.752" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">swk_ keys — sha256, scoped</text>
+<rect x="309.504" y="1536" width="128.656" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="318.504" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">x-swarm-token internal POSTs</text>
+<rect x="443.16" y="1536" width="108.896" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="452.16" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">loopback 127.0.0.1 only</text>
+<rect x="557.056" y="1536" width="100.992" height="21" rx="10.5" fill="#FFFFFF" stroke="#D9483F" stroke-width="1.1" opacity="1.0"/>
+<text x="566.056" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#8E241B" text-anchor="start" opacity="1.0">org filters — partial</text>
+<rect x="663.048" y="1536" width="108.896" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="672.048" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">Warden: forbidden paths</text>
+<rect x="776.944" y="1536" width="108.896" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="785.944" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">Warden: secret patterns</text>
+<rect x="890.8399999999999" y="1536" width="108.896" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="899.8399999999999" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">no dep / lockfile edits</text>
+<rect x="1004.7359999999999" y="1536" width="124.704" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1013.7359999999999" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">diff ≤ 40 lines · ≤ 3 files</text>
+<rect x="1134.4399999999998" y="1536" width="160.272" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1143.4399999999998" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">no base-branch writes · never merges</text>
+<rect x="1299.7119999999998" y="1536" width="89.136" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1308.7119999999998" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">subject tests pass</text>
+<rect x="1393.8479999999997" y="1536" width="93.08800000000001" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1402.8479999999997" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">L1/L2 approval gate</text>
+<rect x="1491.9359999999997" y="1536" width="140.512" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1500.9359999999997" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">health gate · canary · rollback</text>
+<rect x="1637.4479999999996" y="1536" width="120.752" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1646.4479999999996" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">kill switch SWARM_WRITES=0</text>
+<rect x="1763.1999999999996" y="1536" width="97.04" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1772.1999999999996" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">HMAC-signed webhooks</text>
+<rect x="1865.2399999999996" y="1536" width="140.512" height="21" rx="10.5" fill="#FFFFFF" stroke="#98A5B5" stroke-width="1.1" opacity="1.0"/>
+<text x="1874.2399999999996" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#334155" text-anchor="start" opacity="1.0">audit: steps · runs · llm_calls</text>
+<rect x="2010.7519999999995" y="1536" width="136.56" height="21" rx="10.5" fill="#FFFFFF" stroke="#D9483F" stroke-width="1.1" opacity="1.0"/>
+<text x="2019.7519999999995" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#8E241B" text-anchor="start" opacity="1.0">GAP: no redaction or retention</text>
+<rect x="2152.3119999999994" y="1536" width="93.08800000000001" height="21" rx="10.5" fill="#FFFFFF" stroke="#D9483F" stroke-width="1.1" opacity="1.0"/>
+<text x="2161.3119999999994" y="1549.236" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="550" fill="#8E241B" text-anchor="start" opacity="1.0">GAP: uneven tenancy</text>
+<text x="58" y="1580" font-family="'Inter', system-ui, sans-serif" font-size="7.6" font-weight="450" fill="#8E241B" text-anchor="start" opacity="1.0">A fix cannot merge a PR or touch auth, billing, migrations, .env, session, secrets or tenancy paths. Staging and production roll back on a failed health gate or canary; L1/L2 production promotion needs a human approval row.</text>
+<text x="44" y="1652" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#8FA0B3" text-anchor="start" opacity="1.0">HEALIX · System architecture poster · v1.0 · 2026-12-26 · source snapshot HEALIX-source-2026-12-26.zip · 28 modules · 26 tables · 9 agents · 15 console pages · companion: HEALIX-Architecture-2026-12-26.html (12 diagrams)</text>
+<text x="2356" y="1652" font-family="'Inter', system-ui, sans-serif" font-size="7.4" font-weight="500" fill="#8FA0B3" text-anchor="end" opacity="1.0">Sheet 1 / 1 · light poster · verified against the local instance</text>
+</svg></div></body></html>

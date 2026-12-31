@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="HEALIX data write flows" data-uid="d06">
+<defs>
+<pattern id="d06-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#132033" stroke-width="0.6"/></pattern>
+</defs>
+<style>text{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}</style>
+<rect x="0" y="0" width="1600" height="900" fill="#020617"/>
+<rect x="0" y="0" width="1600" height="900" fill="url(#d06-grid)" opacity="0.75"/>
+<text class="t" x="34" y="36" font-size="11" fill="#a78bfa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.1em">06 · DATABASE DATA FLOWS</text>
+<text class="t" x="34" y="56" font-size="9.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">Who writes which table group — every write path in the codebase (read-only access not shown)</text>
+<rect x="300" y="84" width="208" height="38" rx="6" fill="rgba(46,16,101,0.55)" stroke="#7c3aed" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="404.0" y="100" font-size="8.6" fill="#ede9fe" font-weight="700" text-anchor="middle" opacity="1.0">Tenancy &amp; settings</text>
+<text class="t" x="404.0" y="111.0" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">orgs · api_keys · webhooks</text>
+<text class="t" x="404.0" y="120.2" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">webhook_deliveries · settings</text>
+<rect x="514" y="84" width="208" height="38" rx="6" fill="rgba(46,16,101,0.55)" stroke="#7c3aed" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="618.0" y="100" font-size="8.6" fill="#ede9fe" font-weight="700" text-anchor="middle" opacity="1.0">Subjects &amp; telemetry</text>
+<text class="t" x="618.0" y="111.0" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">subjects · slo_samples · log_signatures</text>
+<text class="t" x="618.0" y="120.2" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">logs_cursor · notifications</text>
+<rect x="728" y="84" width="208" height="38" rx="6" fill="rgba(46,16,101,0.55)" stroke="#7c3aed" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="832.0" y="100" font-size="8.6" fill="#ede9fe" font-weight="700" text-anchor="middle" opacity="1.0">Code map</text>
+<text class="t" x="832.0" y="111.0" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">repo_files · symbols · index_runs</text>
+<rect x="942" y="84" width="208" height="38" rx="6" fill="rgba(46,16,101,0.55)" stroke="#7c3aed" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="1046.0" y="100" font-size="8.6" fill="#ede9fe" font-weight="700" text-anchor="middle" opacity="1.0">Incidents &amp; delivery</text>
+<text class="t" x="1046.0" y="111.0" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">incidents · incident_steps</text>
+<text class="t" x="1046.0" y="120.2" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">deployments · approvals</text>
+<rect x="1156" y="84" width="208" height="38" rx="6" fill="rgba(46,16,101,0.55)" stroke="#7c3aed" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="1260.0" y="100" font-size="8.6" fill="#ede9fe" font-weight="700" text-anchor="middle" opacity="1.0">Agents &amp; skills</text>
+<text class="t" x="1260.0" y="111.0" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">agents · skills · skill_runs</text>
+<rect x="1370" y="84" width="208" height="38" rx="6" fill="rgba(46,16,101,0.55)" stroke="#7c3aed" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="1474.0" y="100" font-size="8.6" fill="#ede9fe" font-weight="700" text-anchor="middle" opacity="1.0">Work &amp; transcripts</text>
+<text class="t" x="1474.0" y="111.0" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">runs · llm_calls · chats</text>
+<text class="t" x="1474.0" y="120.2" font-size="6.8" fill="#b9a8ee" font-weight="400" text-anchor="middle" opacity="1.0">tasks · task_steps · agent_messages</text>
+<rect x="34" y="128" width="1530" height="50" rx="6" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="147" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Server API (HTTP)</text>
+<rect x="306" y="137" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="311" y="145.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="306" y="159.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">settings · orgs · keys · hooks</text>
+<text class="t" x="306" y="168.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">webhook_deliveries</text>
+<rect x="520" y="137" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="145.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="520" y="159.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">subjects (create / validate)</text>
+<text class="t" x="520" y="168.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">onboarding.createSubject</text>
+<rect x="734" y="137" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="739" y="145.4" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="734" y="159.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">read /api/symbols only</text>
+<rect x="948" y="137" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="145.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="159.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">approvals decisions</text>
+<text class="t" x="948" y="168.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps</text>
+<rect x="1162" y="137" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="145.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1162" y="159.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">agents / skills (POST)</text>
+<text class="t" x="1162" y="168.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">/tasks /messages</text>
+<rect x="1376" y="137" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="145.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="159.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">chats · runs · tasks</text>
+<text class="t" x="1376" y="168.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">agent_messages</text>
+<rect x="34" y="182" width="1530" height="50" rx="6" fill="rgba(2,6,23,0.35)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="201" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Sentinel loop (60 s)</text>
+<text class="t" x="404.0" y="210" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="520" y="191" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="199.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="520" y="213.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">slo_samples · incidents upsert</text>
+<text class="t" x="520" y="222.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">log_signatures · notifications</text>
+<rect x="734" y="191" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="739" y="199.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="734" y="213.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">index_runs · repo_files</text>
+<text class="t" x="734" y="222.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">symbols (reindex)</text>
+<rect x="948" y="191" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="199.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="213.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incidents · incident_steps</text>
+<text class="t" x="948" y="222.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">(detected / resolved)</text>
+<text class="t" x="1260.0" y="210" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="1376" y="191" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="199.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="213.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">notifications</text>
+<text class="t" x="1376" y="222.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">(webhook attempts → tenancy)</text>
+<rect x="34" y="236" width="1530" height="50" rx="6" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="255" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Cartographer + diagnosis</text>
+<text class="t" x="404.0" y="264" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="520" y="245" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="253.4" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="520" y="267.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">subjects · repo_files</text>
+<rect x="734" y="245" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="739" y="253.4" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="734" y="267.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">symbols · files</text>
+<rect x="948" y="245" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="253.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="267.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incidents.hypothesis</text>
+<text class="t" x="948" y="276.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps · runs</text>
+<text class="t" x="1260.0" y="264" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="1376" y="245" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="253.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="267.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">runs</text>
+<rect x="34" y="290" width="1530" height="50" rx="6" fill="rgba(2,6,23,0.35)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="309" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Surgeon + pipeline</text>
+<text class="t" x="404.0" y="318" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="520" y="299" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="307.40000000000003" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="520" y="321.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">subjects manifest</text>
+<rect x="734" y="299" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="739" y="307.40000000000003" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="734" y="321.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">hypothesis file</text>
+<rect x="948" y="299" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="307.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="321.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incidents.patch / pr_url</text>
+<text class="t" x="948" y="330.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps</text>
+<rect x="1162" y="299" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="307.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1162" y="321.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">recordOutcome → agents</text>
+<rect x="1376" y="299" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="307.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="321.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">llm_calls · runs</text>
+<rect x="34" y="344" width="1530" height="50" rx="6" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="363" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Warden / Verifier</text>
+<text class="t" x="404.0" y="372" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="520" y="353" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="361.40000000000003" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="520" y="375.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">subject test_cmds</text>
+<text class="t" x="832.0" y="372" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="948" y="353" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="361.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="375.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps</text>
+<text class="t" x="948" y="384.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">(failed / verified)</text>
+<text class="t" x="1260.0" y="372" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="1376" y="353" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="361.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="375.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">runs</text>
+<rect x="34" y="398" width="1530" height="50" rx="6" fill="rgba(2,6,23,0.35)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="417" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Herald deploy / rollback</text>
+<text class="t" x="404.0" y="426" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="520" y="407" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="415.40000000000003" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="520" y="429.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">subjects.deploy</text>
+<text class="t" x="832.0" y="426" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="948" y="407" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="415.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="429.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">deployments · incident_steps</text>
+<text class="t" x="948" y="438.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">(status, canary, rollback)</text>
+<rect x="1162" y="407" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="415.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1162" y="429.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">recordOutcome → agents</text>
+<rect x="1376" y="407" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="415.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="429.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">runs</text>
+<rect x="34" y="452" width="1530" height="50" rx="6" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="471" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Orchestrator / State / Autopilot</text>
+<text class="t" x="404.0" y="480" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="520" y="461" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="469.40000000000003" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="520" y="483.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">subjects</text>
+<text class="t" x="832.0" y="480" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="948" y="461" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="469.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="483.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incidents.status / plan / budget</text>
+<text class="t" x="948" y="492.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps · needs_human</text>
+<rect x="1162" y="461" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="469.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1162" y="483.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">ensureSpecialist → agents</text>
+<rect x="1376" y="461" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="469.40000000000003" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="483.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">runs · skill_runs (skills.mjs)</text>
+<rect x="34" y="506" width="1530" height="50" rx="6" fill="rgba(2,6,23,0.35)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="525" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Factory / skills</text>
+<text class="t" x="404.0" y="534" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="618.0" y="534" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="832.0" y="534" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="948" y="515" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="523.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="537.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps (outcomes)</text>
+<rect x="1162" y="515" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="523.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1162" y="537.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">agents · skills · skill_runs</text>
+<text class="t" x="1474.0" y="534" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="34" y="560" width="1530" height="50" rx="6" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="579" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Worker pool (tasks)</text>
+<text class="t" x="404.0" y="588" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="618.0" y="588" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="832.0" y="588" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="1046.0" y="588" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="1162" y="569" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="577.4" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="1162" y="591.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">agents (roster lookup)</text>
+<rect x="1376" y="569" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="577.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="591.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">tasks · task_steps</text>
+<text class="t" x="1376" y="600.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">agent_messages</text>
+<rect x="34" y="614" width="1530" height="50" rx="6" fill="rgba(2,6,23,0.35)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="633" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Chat handler</text>
+<rect x="306" y="623" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="311" y="631.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="306" y="645.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">webhooks? no — reads settings.llm</text>
+<rect x="520" y="623" width="26.374399999999998" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#94a3b8" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="525" y="631.4" font-size="6.8" fill="#94a3b8" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">READ</text>
+<text class="t" x="520" y="645.0" font-size="7.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">agents · subjects</text>
+<text class="t" x="832.0" y="642" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="948" y="623" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="631.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="645.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">actions may call diagnose →</text>
+<text class="t" x="948" y="654.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incidents / steps</text>
+<rect x="1162" y="623" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1167" y="631.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1162" y="645.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">create_agent → agents</text>
+<rect x="1376" y="623" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="1381" y="631.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="1376" y="645.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">chats · runs</text>
+<rect x="34" y="668" width="1530" height="50" rx="6" fill="rgba(15,23,42,0.45)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="687" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Webhook emit (all agents)</text>
+<rect x="306" y="677" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="311" y="685.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="306" y="699.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">webhook_deliveries</text>
+<text class="t" x="618.0" y="696" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="832.0" y="696" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="1046.0" y="696" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="1260.0" y="696" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="1474.0" y="696" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="34" y="722" width="1530" height="50" rx="6" fill="rgba(2,6,23,0.35)" stroke="#1e293b" stroke-width="0.9" opacity="1.0"/>
+<text class="t" x="48" y="741" font-size="8.9" fill="#e2e8f0" font-weight="700" text-anchor="start" opacity="1.0">Approvals API</text>
+<text class="t" x="404.0" y="750" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="618.0" y="750" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="832.0" y="750" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="948" y="731" width="30.468" height="14.8" rx="7.4" fill="rgba(2,6,23,0.9)" stroke="#4ade80" stroke-width="1.0" opacity="1.0"/>
+<text class="t" x="953" y="739.4" font-size="6.8" fill="#4ade80" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.02em">WRITE</text>
+<text class="t" x="948" y="753.0" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">approvals.status / note</text>
+<text class="t" x="948" y="762.4" font-size="7.1" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">incident_steps</text>
+<text class="t" x="1260.0" y="750" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<text class="t" x="1474.0" y="750" font-size="11" fill="#334155" font-weight="400" text-anchor="middle" opacity="1.0">·</text>
+<rect x="34" y="860" width="11" height="11" rx="3" fill="rgba(20,83,45,0.55)" stroke="#4ade80" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="51" y="869" font-size="8.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">WRITE — INSERT / UPDATE / UPSERT</text>
+<rect x="234.8176" y="860" width="11" height="11" rx="3" fill="rgba(30,41,59,0.65)" stroke="#94a3b8" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="251.8176" y="869" font-size="8.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">READ — SELECT / lookup</text>
+<rect x="385.06719999999996" y="860" width="11" height="11" rx="3" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="402.06719999999996" y="869" font-size="8.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">table group</text>
+<text class="t" x="1566" y="868" font-size="8.0" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">derived from the SQL in src/*.mjs  ·  reads that only support a handler are abbreviated</text>
+</svg>

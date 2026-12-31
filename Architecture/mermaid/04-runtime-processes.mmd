@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph PR["One Node.js process · 127.0.0.1:3300"]
+    direction TB
+    P1["PATH 1 HTTP: basicOk → contextFor → scope → route handler → module/SQL → response"]
+    P2["PATH 2 Sentinel 60 s: probeAll → runCheck → slo_samples/incidents → scanLogs → settle → reindex"]
+    P3["PATH 3 Workers (2): claim FOR UPDATE SKIP LOCKED → think (LLM) → task_steps → delegate/report"]
+    P4["PATH 4 Autopilot (opt-in 15 min): select ≤2 → diagnose → skip <0.55 → patchIncident"]:::dim
+  end
+  PR --> PG[("PostgreSQL 5432")]
+  PR --> X["fetch HTTPS: LLM · GitHub · project URLs · webhooks · targets"]
+  PR --> OS["execFile: journalctl · git · rsync · sudo systemctl · free -m"]

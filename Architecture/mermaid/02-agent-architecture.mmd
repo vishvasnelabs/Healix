@@ -1,0 +1,21 @@
+flowchart TD
+  O["Orchestrator (Lead, T2)"] --> SM["State machine · guards · 24-step budget"]
+  O --> PIPE["pipeline.mjs"]
+  O --> F["ensureSpecialist() → specialists"]
+  O --> SK["active skills"]
+  AP["Autopilot (opt-in)"] --> CA; AP --> PIPE
+  S["Sentinel (T2)"] --> TR["Tracer (T1)"]
+  S --> CA["Cartographer (Mapper, T1)"]
+  CA --> SU["Surgeon (Fixer, T1)"]
+  SU --> WA["Warden (Security, T1)"]
+  WA --> VE["Verifier (Prover, T1)"]
+  VE --> GH["GitHub client (helper, not an agent)"]
+  GH --> HE["Herald (Release, T1)"]
+  HE --> SV["Supervisor"]
+  SU -.->|chat/completions| LLM["LLM provider"]
+  FA["factory.mjs · agents rows · T0 probation → T1 at 70% / retire at 20 runs"] --> AG[("agents")]
+  O --> FA; SK --> SR[("skills · skill_runs")]
+  PIPE --> DB[("incidents · incident_steps · runs · llm_calls")]
+  AR["Archivist (T2, Memory) — seeded row, no module wiring"] -.-> DB
+  HE --> DB; S --> DB; CA --> DB; WA --> DB; VE --> DB
+  WK["Worker pool · tasks/task_steps/agent_messages"] --> DB
