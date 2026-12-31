@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly HEALIX ledger export at 03:00
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

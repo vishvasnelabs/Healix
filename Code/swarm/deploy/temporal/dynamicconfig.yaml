@@ -1,0 +1,10 @@
+# HEALIX · Temporal dynamic configuration (small deployment)
+# Reloaded by the server every 10s (dynamicConfigClient.pollInterval).
+
+limit.maxIDLength:
+  - value: 255
+
+# Keep the search-attributes cache fresh on read: the console queries by
+# attribute and a stale cache looks like missing data.
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true

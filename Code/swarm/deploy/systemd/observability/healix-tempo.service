@@ -1,0 +1,20 @@
+[Unit]
+Description=HEALIX Tempo (local traces, 30-day block retention)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+ExecStart=/opt/healix/observability/bin/tempo -config.file=/etc/healix/observability/tempo.yaml
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/healix-observability
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

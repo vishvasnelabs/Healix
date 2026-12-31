@@ -1,0 +1,20 @@
+[Unit]
+Description=HEALIX Alertmanager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+ExecStart=/opt/healix/observability/bin/alertmanager --config.file=/etc/healix/observability/alertmanager.yml --storage.path=/var/lib/healix-observability/alertmanager --web.listen-address=127.0.0.1:9093 --cluster.listen-address=127.0.0.1:9094
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/healix-observability
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+[Unit]
+Description=Temporal server (HEALIX small deployment)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/temporal
+EnvironmentFile=/etc/healix/secrets.env
+ExecStart=/opt/healix/temporal/bin/temporal-server --config-file /etc/healix/temporal/config.yaml start
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/healix
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+[Unit]
+Description=Temporal Web UI (HEALIX small deployment, loopback only)
+After=healix-temporal.service
+Wants=healix-temporal.service
+
+[Service]
+Type=simple
+User=healix
+Group=healix
+Environment=TEMPORAL_ADDRESS=127.0.0.1:7233
+Environment=TEMPORAL_UI_PORT=8233
+ExecStart=/opt/healix/temporal/bin/ui-server --root /etc/healix/temporal/ui start
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

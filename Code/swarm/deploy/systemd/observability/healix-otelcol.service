@@ -1,0 +1,19 @@
+[Unit]
+Description=HEALIX OpenTelemetry Collector (OTLP + tail sampling)
+After=network-online.target healix-tempo.service
+Wants=healix-tempo.service
+
+[Service]
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+ExecStart=/opt/healix/observability/bin/otelcol-contrib --config=/etc/healix/observability/otel-collector.yaml
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

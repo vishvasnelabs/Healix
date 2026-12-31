@@ -1,0 +1,17 @@
+[Unit]
+Description=HEALIX nightly append-only ledger export
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+EnvironmentFile=/etc/healix/secrets.env
+Environment=LEDGER_EXPORT_DIR=/var/backups/healix/ledger
+Environment=REQUIRE_OFFSITE=1
+ExecStart=/opt/healix/swarm/scripts/export-ledger.sh
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

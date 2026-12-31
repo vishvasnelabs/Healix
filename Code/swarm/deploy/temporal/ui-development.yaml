@@ -1,0 +1,20 @@
+# HEALIX · Temporal Web UI (ui-server 2.61.0) — loopback only, no auth provider.
+# ui-server reads <root>/config/<env>.yaml; scripts/temporal-config.mjs writes
+# this file to $TEMPORAL_UI_ROOT/config/development.yaml.
+host: 127.0.0.1
+port: 8233
+temporalGrpcAddress: 127.0.0.1:7233
+enableUi: true
+defaultNamespace: default
+publicPath: ""
+cloudUi: false
+distribution: "server"
+disableNewsFetch: true
+notifyOnNewVersion: false
+showTemporalSystemNamespace: false
+auth:
+  enabled: false
+cors:
+  cookieInsecure: false
+  allowOrigins:
+    - "http://127.0.0.1:8233"

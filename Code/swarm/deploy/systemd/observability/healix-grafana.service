@@ -1,0 +1,25 @@
+[Unit]
+Description=HEALIX Grafana (dashboards provisioned from deploy/observability/grafana)
+After=network-online.target healix-prometheus.service healix-tempo.service
+Wants=healix-prometheus.service healix-tempo.service
+
+[Service]
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+EnvironmentFile=/etc/healix/secrets.env
+Environment=GF_PATHS_DATA=/var/lib/healix-observability/grafana
+Environment=GF_PATHS_LOGS=/var/log/healix/grafana
+Environment=GF_PATHS_PLUGINS=/var/lib/healix-observability/grafana/plugins
+Environment=GF_PATHS_PROVISIONING=/etc/healix/observability/grafana/provisioning
+ExecStart=/opt/healix/observability/grafana/bin/grafana server --homepath /opt/healix/observability/grafana --config /etc/healix/observability/grafana.ini
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/healix-observability /var/log/healix
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

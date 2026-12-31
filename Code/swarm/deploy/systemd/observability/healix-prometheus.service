@@ -1,0 +1,20 @@
+[Unit]
+Description=HEALIX Prometheus (local metrics, 30-day retention)
+After=network-online.target healix-api.service
+Wants=network-online.target
+
+[Service]
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+ExecStart=/opt/healix/observability/bin/prometheus --config.file=/etc/healix/observability/prometheus.yml --storage.tsdb.path=/var/lib/healix-observability/prometheus --web.listen-address=127.0.0.1:9095 --storage.tsdb.retention.time=30d
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/healix-observability
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
