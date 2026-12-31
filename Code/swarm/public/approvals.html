@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approvals · HEALIX</title>
+<link rel="stylesheet" href="/assets/shell.css">
+<link rel="stylesheet" href="/assets/phase6.css">
+<link rel="stylesheet" href="/assets/inline.css">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="icon" href="/assets/healix-mark.png">
+</head>
+<body class="theme-system">
+<aside>
+  <div class="brand"><img class="logo-mark" src="/assets/healix-mark.png" alt="HEALIX"><div class="brand-text"><div class="brand-word">HEALIX</div><div class="brand-sub">SELF-HEALING AI SWARM</div></div></div>
+  <a href="/" class="navlink"><span>Home</span><span class="n" data-count="incidents">·</span></a>
+  <a href="/projects" class="navlink"><span>Projects</span></a>
+  <a href="/chat" class="navlink"><span>Chats</span></a>
+  <a href="/tasks" class="navlink"><span>Tasks</span></a>
+  <a href="/problems" class="navlink"><span>Problems</span></a>
+  <a href="/approvals" class="navlink on"><span>Approvals</span></a>
+  <a href="/activity" class="navlink"><span>Activity</span></a>
+  <a href="/settings" class="navlink"><span>Settings</span></a>
+  <div class="sidefoot"><a href="/staging">Staging</a></div>
+</aside>
+<main>
+  <div id="page-state" class="page-state" role="status" aria-live="polite">Loading approvals…</div>
+  <h1>Approvals</h1>
+  <p class="sub">Critical and high-level fixes wait for a person before promotion. The SLA counts working hours (Mon–Fri 09:00–17:00); expiry never auto-promotes.</p>
+  <div id="action-note" class="small action-note" role="status" aria-live="polite"></div>
+
+  <h2>Waiting</h2>
+  <div id="pending"></div>
+
+  <h2>History</h2>
+  <div class="card history-card" id="history"></div>
+
+  <dialog id="decide-dialog" class="console-dialog" aria-labelledby="decide-title">
+    <h2 id="decide-title">Confirm decision</h2>
+    <p id="decide-text"></p>
+    <div class="field">
+      <label for="decide-comment">Comment (recorded in the audit trail)</label>
+      <textarea id="decide-comment" maxlength="300" placeholder="Why are you approving or rejecting?"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="act" id="decide-cancel">Cancel</button>
+      <button type="button" class="act primary" id="decide-confirm">Confirm</button>
+    </div>
+  </dialog>
+</main>
+<script src="/assets/app.js"></script>
+<script type="module" src="/assets/pages/approvals.js"></script>
+</body>
+</html>
