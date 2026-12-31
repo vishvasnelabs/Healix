@@ -1,0 +1,47 @@
+version: 2
+updates:
+  # Dependency updates for the runtime and dev toolchain; group routine bumps.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 10
+    versioning-strategy: increase
+    labels:
+      - dependencies
+      - security
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Keep the OpenTelemetry / Temporal interceptor pairing deliberate:
+      # @temporalio/interceptors-opentelemetry still uses the 1.x span shape,
+      # so major OTel bumps must be done and verified together (see src/telemetry.mjs).
+      - dependency-name: "@opentelemetry/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@temporalio/*"
+        update-types: ["version-update:semver-major"]
+
+  # Keep GitHub Actions pinned versions current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:15"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - ci
+    groups:
+      actions:
+        patterns:
+          - "*"

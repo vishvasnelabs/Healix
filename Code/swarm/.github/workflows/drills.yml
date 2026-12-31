@@ -1,0 +1,56 @@
+name: recurring-drills
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+jobs:
+  offline-drills:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: healix
+          POSTGRES_PASSWORD: healix_ci
+          POSTGRES_DB: swarm_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U healix -d swarm_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgres://healix:healix_ci@127.0.0.1:5432/swarm_ci
+      PGHOST: 127.0.0.1
+      PGUSER: healix
+      PGPASSWORD: healix_ci
+      PGDATABASE: swarm_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Migrate from zero + roles + seed
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/schema.sql
+          node scripts/migrate.mjs
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/roles.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/seed.sql
+      - name: Unit tests
+        run: npm test
+      - name: Golden evaluation gate
+        run: npm run eval:gate
+      - name: Side-effect / idempotency drill
+        run: npm run acceptance:side-effects
+      - name: Provider failure drill
+        run: npm run acceptance:provider-failure
+      - name: Second-provider failover drill
+        run: npm run acceptance:failover
+      - name: Backup and restore drill
+        run: |
+          BACKUP_DIR=/tmp/healix-backups scripts/backup-db.sh
+          BACKUP_DIR=/tmp/healix-backups scripts/restore-db.sh
+      # Full soak/worker-kill/Temporal-restart/kill-switch chaos runs weekly on
+      # the Mac staging host via launchd com.nelabs.healix.drills (scripts/run-drills.sh).

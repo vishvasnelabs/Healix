@@ -1,0 +1,144 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: healix
+          POSTGRES_PASSWORD: healix_ci
+          POSTGRES_DB: swarm_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U healix -d swarm_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgres://healix:healix_ci@127.0.0.1:5432/swarm_ci
+      PGHOST: 127.0.0.1
+      PGUSER: healix
+      PGPASSWORD: healix_ci
+      PGDATABASE: swarm_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      # 0 · supply-chain hygiene (Stage 8.1): audit, secret scan, secret file perms, Node 24 pin
+      - name: Dependency audit (high+)
+        run: npm run audit
+      - name: Repository secret scan
+        run: npm run secret:scan
+      - name: Secret file permissions check
+        run: npm run perms:check
+
+      # 1 · unit tests (state guards, Warden rules, fingerprints, thresholds)
+      - name: Unit tests
+        run: npm test
+
+      # 1b · workflow tests in Temporal's time-skipping environment (stubbed activities)
+      - name: Workflow tests
+        run: npm run test:workflows
+
+      # 1c · LLM gateway isolation: no provider call or model constant outside src/llm
+      - name: LLM provider gate
+        run: npm run llm:gate
+
+      # 2 · migrations from zero: base schema, then every migration in order,
+      #     then a second pass that must apply nothing
+      - name: Migrate from zero
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/schema.sql
+          node scripts/migrate.mjs
+          node scripts/migrate.mjs | tee /tmp/migrate2.log
+          grep -q "0 applied" /tmp/migrate2.log
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/roles.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f db/seed.sql
+
+      # 2b · LLM Brain gateway acceptance against a local mock provider
+      - name: LLM Brain acceptance
+        run: npm run acceptance:llm
+
+      # 2c · golden-incident evaluation harness (offline, deterministic)
+      - name: Golden evaluation gate
+        run: npm run eval:gate
+
+      # 2d · per-purpose LLM routing + confidence threshold evaluation (local mock, no provider call)
+      - name: Routing evaluation
+        run: npm run eval:routing
+
+      # 2e · idempotency and kill-switch audit for write paths
+      - name: Side-effect acceptance
+        run: npm run acceptance:side-effects
+
+      # 2f · provider failure/circuit/retry/budget drills (local mock)
+      - name: Provider failure acceptance
+        run: npm run acceptance:provider-failure
+
+      # 2g · second-provider failover and budget-no-bypass drills (local mock)
+      - name: Failover acceptance
+        run: npm run acceptance:failover
+
+      # 2c · Firebase console auth acceptance + Phase 6 console acceptance
+      - name: Firebase auth acceptance
+        run: npm run acceptance:firebase-auth
+
+      - name: Console acceptance
+        run: npm run acceptance:phase6
+
+      # 2d · Observability contracts (alert rules need promtool; skipped if absent)
+      - name: Observability contracts
+        run: npm run test:observability
+
+      # 2e · Stage 8.1 supply-chain, roles, ledger export acceptance
+      - name: Stage 8.1 acceptance
+        run: npm run acceptance:phase8-1
+
+      # 3 · backup + restore drill against the CI database
+      - name: Backup and restore drill
+        run: |
+          BACKUP_DIR=/tmp/healix-backups scripts/backup-db.sh
+          BACKUP_DIR=/tmp/healix-backups scripts/restore-db.sh
+
+      # 4 · boot the server and run the HTTP acceptance suites (product + phase 3;
+      #     signals/hardening need host fixtures such as journalctl units)
+      - name: Acceptance
+        run: |
+          SWARM_PROBE=0 SWARM_WORKERS=0 SWARM_WRITES=1 SWARM_LLM_URL= SWARM_LLM_KEY= \
+            node src/server.mjs > /tmp/swarm.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:3300/api/health >/dev/null && break
+            sleep 0.5
+          done
+          node scripts/acceptance-product.mjs
+          node scripts/acceptance-phase3.mjs
+          tail -n 40 /tmp/swarm.log
+
+      # 4a · HTTP performance thresholds against the running server
+      - name: Performance thresholds (HTTP)
+        run: BENCH_CI_SECONDS=5 npm run bench:ci
+
+      # 4b · OpenAPI contract check against the running server
+      - name: OpenAPI contract check
+        run: npm run acceptance:openapi
+
+      # 4c · Playwright console E2E smoke over all 15 pages (enforced auth)
+      - name: Console Playwright smoke
+        run: |
+          npx playwright install --with-deps chromium
+          npm run console:e2e
+
+      # 5 · the server must drain on SIGTERM and the log must be clean
+      - name: Shutdown check
+        run: |
+          pkill -TERM -f "node src/server.mjs" || true
+          sleep 2
