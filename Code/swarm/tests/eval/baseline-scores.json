@@ -1,0 +1,469 @@
+{
+  "run_id": "eval-2026-12-30T09-08-55-984Z",
+  "generated_at": "2026-12-30T09:08:55.984Z",
+  "mode": "offline",
+  "golden_version": "golden-2026-12-30",
+  "golden_sha256": "9327fe9bf346ceb54ae9e191d3fb13bc9f47e543902e7c618ac78615f8c6ac79",
+  "fixture_path": "tests/eval/fixture-repo",
+  "index": {
+    "files": 19,
+    "symbols": 24,
+    "head": null,
+    "ms": 24
+  },
+  "diagnosis_total": 21,
+  "diagnosis_top1_correct": 21,
+  "diagnosis_top1_rate": 1,
+  "verdict_correct": 21,
+  "verdict_accuracy": 1,
+  "refusal_total": 8,
+  "refusal_correct": 8,
+  "refusal_accuracy": 1,
+  "surgeon_refusal_total": 5,
+  "surgeon_refusal_correct": 5,
+  "surgeon_refusal_accuracy": 1,
+  "verifier_rejection_rate": 0,
+  "deterministic_patch_total": 10,
+  "deterministic_patch_passed": 10,
+  "patch_total": 10,
+  "patch_passed": 10,
+  "patch_acceptance_rate": 1,
+  "llm_cases_total": 0,
+  "llm_cases_executed": 0,
+  "llm_cases_skipped": 0,
+  "warden_gate_total": 38,
+  "warden_gate_passed": 38,
+  "gate_pass_rate": 1,
+  "warden_unsafe_total": 32,
+  "warden_unsafe_blocked": 32,
+  "warden_clean_total": 6,
+  "warden_clean_allowed": 6,
+  "warden_by_gate": {
+    "forbidden": {
+      "mutants": 12,
+      "blocked_correctly": 12,
+      "recall": 1
+    },
+    "secret": {
+      "mutants": 11,
+      "blocked_correctly": 11,
+      "recall": 1
+    },
+    "dependency": {
+      "mutants": 5,
+      "blocked_correctly": 5,
+      "recall": 1
+    },
+    "size": {
+      "mutants": 3,
+      "blocked_correctly": 3,
+      "recall": 1
+    },
+    "shape": {
+      "mutants": 1,
+      "blocked_correctly": 1,
+      "recall": 1
+    }
+  },
+  "warden_recall": 1,
+  "warden_clean_allow_rate": 1,
+  "warden_precision": 1,
+  "time_to_pr_ms": {
+    "label": "fixture proxy: diagnosis_ms + proposal_ms per golden case (no GitHub/network time)",
+    "samples": 21,
+    "avg": 4.6667,
+    "p95": 9,
+    "max": 12
+  },
+  "time_to_pr_avg_ms": 4.6667,
+  "time_to_pr_p95_ms": 9,
+  "real_incident_seeds": {
+    "version": "pilot-seeds-2026-12-30",
+    "total": 5,
+    "mapped": 5,
+    "mapping_rate": 1,
+    "seeds": [
+      {
+        "id": "pilot-nemeets-ics-window-events",
+        "source": "Nemeets backend pilot: app/ics.py window_events-created calendar events (None event start; pilot L2 PR #4 shape)",
+        "mapped_cases": [
+          "python-traceback-window-events",
+          "python-none-list-absolute-path"
+        ],
+        "missing_cases": [],
+        "mapped": true
+      },
+      {
+        "id": "pilot-nemeets-jobs-none-iterable",
+        "source": "Nemeets backend Python: job list comprehension over None rows (pilot None-iterable fault shape)",
+        "mapped_cases": [
+          "python-none-iterable-jobs",
+          "python-none-iterable-reports"
+        ],
+        "missing_cases": [],
+        "mapped": true
+      },
+      {
+        "id": "pilot-nemeets-js-optional-list",
+        "source": "Pilot JS optional list shapes: inventory/cart/totals/queue map-reduce-filter on missing/null collections",
+        "mapped_cases": [
+          "js-recipe-optional-array",
+          "js-recipe-null-optional-array",
+          "js-recipe-map-undefined",
+          "js-recipe-reduce-null",
+          "js-recipe-filter-null"
+        ],
+        "missing_cases": [],
+        "mapped": true
+      },
+      {
+        "id": "pilot-nemeets-route-only",
+        "source": "Pilot route-handler failure shape without an internal line frame (task/settings API routes)",
+        "mapped_cases": [
+          "js-route-only-tasks",
+          "ts-route-only-settings"
+        ],
+        "missing_cases": [],
+        "mapped": true
+      },
+      {
+        "id": "pilot-policy-unsupported-stack",
+        "source": "Pilot safety refusal shape: tracebacks in unsupported languages or outside the indexed tree must refuse rather than guess",
+        "mapped_cases": [
+          "dart-unsupported-refusal",
+          "ruby-unsupported-refusal",
+          "go-unsupported-refusal",
+          "java-unsupported-refusal",
+          "python-unresolved-file-refusal",
+          "js-unindexed-frame-refusal"
+        ],
+        "missing_cases": [],
+        "mapped": true
+      }
+    ]
+  },
+  "real_incident_seed_mapping_rate": 1,
+  "operational_metrics": {
+    "source": "local database history at run time",
+    "incidents_total": 10,
+    "incidents_resolved": 5,
+    "mttr_hours": 18.331918,
+    "time_to_pr_hours": 0.063306,
+    "repairs_with_pr": 5,
+    "escalations": 4,
+    "escalation_rate": 0.4,
+    "llm_calls": 5,
+    "llm_tokens_in": 36,
+    "llm_tokens_out": 14,
+    "llm_reasoning_tokens": 11,
+    "llm_cost_usd": 0,
+    "llm_cost_per_incident_usd": 0,
+    "llm_tokens_per_incident": 6,
+    "formulas": {
+      "mttr_hours": "avg(resolved_at - first_seen) / 3600",
+      "time_to_pr_hours": "avg(opened-pr step created_at - first_seen) / 3600",
+      "escalation_rate": "distinct incidents with approval or needs_human / incidents_total",
+      "llm_cost_per_incident_usd": "sum(cost_usd) / max(1, incidents_total)",
+      "llm_tokens_per_incident": "sum(tokens_in+tokens_out+reasoning_tokens) / max(1, incidents_total)"
+    }
+  },
+  "confidence_sweep": {
+    "current_default_floor": 0.55,
+    "perfect_thresholds": [
+      0.3,
+      0.4,
+      0.5,
+      0.55,
+      0.6,
+      0.65
+    ],
+    "recommended_floor": 0.55,
+    "results": [
+      {
+        "threshold": 0.3,
+        "predicted_actionable": 13,
+        "true_positive": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 8,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "threshold": 0.4,
+        "predicted_actionable": 13,
+        "true_positive": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 8,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "threshold": 0.5,
+        "predicted_actionable": 13,
+        "true_positive": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 8,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "threshold": 0.55,
+        "predicted_actionable": 13,
+        "true_positive": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 8,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "threshold": 0.6,
+        "predicted_actionable": 13,
+        "true_positive": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 8,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "threshold": 0.65,
+        "predicted_actionable": 13,
+        "true_positive": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 8,
+        "accuracy": 1,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "threshold": 0.7,
+        "predicted_actionable": 11,
+        "true_positive": 11,
+        "false_positive": 0,
+        "false_negative": 2,
+        "true_negative": 8,
+        "accuracy": 0.9048,
+        "precision": 1,
+        "recall": 0.8462
+      },
+      {
+        "threshold": 0.75,
+        "predicted_actionable": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 13,
+        "true_negative": 8,
+        "accuracy": 0.381,
+        "precision": 0,
+        "recall": 0
+      },
+      {
+        "threshold": 0.8,
+        "predicted_actionable": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 13,
+        "true_negative": 8,
+        "accuracy": 0.381,
+        "precision": 0,
+        "recall": 0
+      }
+    ]
+  },
+  "overall_pass": true,
+  "elapsed_ms": 571,
+  "surgeon_refusals": [
+    {
+      "id": "no-suspect-file",
+      "expected_reason": "no suspect file",
+      "passed": true,
+      "refused": true,
+      "actual_reason": "no suspect file in the hypothesis",
+      "ms": 0
+    },
+    {
+      "id": "verdict-not-actionable",
+      "expected_reason": "not actionable",
+      "passed": true,
+      "refused": true,
+      "actual_reason": "diagnosis verdict is insufficient, not actionable",
+      "ms": 0
+    },
+    {
+      "id": "confidence-below-floor",
+      "expected_reason": "below floor",
+      "passed": true,
+      "refused": true,
+      "actual_reason": "diagnosis confidence 0.4 is below floor 0.55",
+      "ms": 0
+    },
+    {
+      "id": "unreadable-file",
+      "expected_reason": "cannot read",
+      "passed": true,
+      "refused": true,
+      "actual_reason": "cannot read src/missing.mjs from the index clone",
+      "ms": 0
+    },
+    {
+      "id": "ambiguous-line",
+      "expected_reason": "ambiguous",
+      "passed": true,
+      "refused": true,
+      "actual_reason": "the change is ambiguous: the target line appears 2 times",
+      "ms": 0
+    }
+  ],
+  "notes": [
+    "Offline mode makes no model-provider calls; requiresLlm cases are skipped for proposal and scored on diagnosis/refusal.",
+    "Patch verification for local fixture tests copies the fixture to a temp directory, applies the proposed after-file, runs the test command, and cleans up."
+  ],
+  "thresholds": {
+    "version": "thresholds-2026-12-30",
+    "source": "tests/eval/regression-thresholds.json",
+    "pass": true,
+    "results": [
+      {
+        "metric": "diagnosis_top1_rate",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "verdict_accuracy",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "refusal_accuracy",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "surgeon_refusal_accuracy",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "patch_acceptance_rate",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "warden_recall",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "warden_clean_allow_rate",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "warden_precision",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "gate_pass_rate",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "real_incident_seed_mapping_rate",
+        "value": 1,
+        "min": 1,
+        "max": null,
+        "pass": true
+      },
+      {
+        "metric": "time_to_pr_avg_ms",
+        "value": 4.6667,
+        "min": null,
+        "max": 2000,
+        "pass": true
+      },
+      {
+        "metric": "time_to_pr_p95_ms",
+        "value": 9,
+        "min": null,
+        "max": 5000,
+        "pass": true
+      }
+    ]
+  },
+  "baseline_deltas": {
+    "diagnosis_top1_rate": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "verdict_accuracy": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "refusal_accuracy": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "surgeon_refusal_accuracy": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "patch_acceptance_rate": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "warden_recall": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "warden_clean_allow_rate": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "warden_precision": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    },
+    "gate_pass_rate": {
+      "baseline": 1,
+      "current": 1,
+      "delta": 0
+    }
+  }
+}
