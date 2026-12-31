@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Home · HEALIX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/shell.css">
+<link rel="stylesheet" href="/assets/phase6.css">
+<link rel="stylesheet" href="/assets/inline.css">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="icon" href="/assets/healix-mark.png">
+<body class="theme-system">
+<aside><div class="brand"><img class="logo-mark" src="/assets/healix-mark.png" alt="HEALIX"><div class="brand-text"><div class="brand-word">HEALIX</div><div class="brand-sub">SELF-HEALING AI SWARM</div></div></div><a href="/" class="navlink on"><span>Home</span><span class="n" data-count="incidents">·</span></a><a href="/projects" class="navlink"><span>Projects</span></a><a href="/chat" class="navlink"><span>Chats</span></a><a href="/tasks" class="navlink"><span>Tasks</span></a><a href="/problems" class="navlink"><span>Problems</span><span class="n" data-count="incidents">·</span></a><a href="/approvals" class="navlink"><span>Approvals</span></a><a href="/activity" class="navlink"><span>Activity</span></a><a href="/settings" class="navlink"><span>Settings</span></a><div class="sidefoot"><a href="/staging">Staging</a></div></aside>
+<main>
+  <div id="page-state" class="page-state" role="status" aria-live="polite">Loading…</div>
+
+  <section id="onboarding" class="card onboarding" hidden aria-labelledby="onboarding-title">
+    <div class="spread onboarding-head">
+      <div>
+        <div class="onboarding-k">Fresh workspace</div>
+        <h2 id="onboarding-title">Welcome to HEALIX</h2>
+        <p class="small muted">This workspace is clean. Follow these steps to connect your first project and see HEALIX in action.</p>
+      </div>
+      <button type="button" class="act small" id="onboarding-dismiss">Dismiss</button>
+    </div>
+    <div class="help-grid onboarding-steps">
+      <div class="help-step"><span class="help-step-num">1</span><div><b>Connect a project</b><p class="small muted">Add a repo, health URL and test command.</p><a class="act small" href="/connect">Connect project</a></div></div>
+      <div class="help-step"><span class="help-step-num">2</span><div><b>Run a check</b><p class="small muted">Press Check everything now to probe health and scan logs.</p><a class="act small" href="/">Go to Home</a></div></div>
+      <div class="help-step"><span class="help-step-num">3</span><div><b>Review problems and approve</b><p class="small muted">Open a problem, inspect evidence, then approve or reject fixes.</p><a class="act small" href="/approvals">Open Approvals</a></div></div>
+      <div class="help-step"><span class="help-step-num">4</span><div><b>Learn the full workflow</b><p class="small muted">Read the guide and safety rules anytime.</p><a class="act small" href="/help">Read the guide</a></div></div>
+    </div>
+  </section>
+
+  <section class="sys-hero" id="hero">
+    <div class="sys-hero-main">
+      <div class="sys-k">System overview · all projects</div>
+      <h1 class="sys-v" id="hero-v">&nbsp;</h1>
+      <div class="sys-d" id="hero-d"></div>
+      <div class="healix-tag">Detect. Adapt. Recover. Evolve.</div>
+    </div>
+    <div class="sys-actions">
+      <button class="act primary" id="probe">Check everything now</button>
+      <a class="act" href="/chat">Ask an agent</a>
+    </div>
+  </section>
+  <div class="sys-scope"><span class="b info">All projects</span>
+    <span class="small dim">System-wide view — every project, every bug, every decision in one place.</span></div>
+
+  <h2>Bugs by level</h2>
+  <div class="grid g4" id="levels"></div>
+
+  <h2>Needs your approval</h2>
+  <div id="approvals"></div>
+
+  <div class="cols" data-s="583f758bc5">
+    <div>
+      <h2 data-s="d462248a40">Recent bugs</h2>
+      <div class="card" data-s="e2c960fbf8" id="bugs"></div>
+
+      <h2>Recent runs</h2>
+      <div class="card" data-s="e2c960fbf8" id="runs"></div>
+    </div>
+    <div>
+      <h2 data-s="d462248a40">Agent conversations</h2>
+      <div class="card" data-s="e2c960fbf8" id="chats"></div>
+
+      <h2>Projects</h2>
+      <div id="projects"></div>
+    </div>
+  </div>
+</main>
+<script src="/assets/app.js"></script>
+<script type="module" src="/assets/pages/index.js"></script>
+</html>

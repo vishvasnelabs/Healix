@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chat · HEALIX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/shell.css">
+<link rel="stylesheet" href="/assets/phase6.css">
+<link rel="stylesheet" href="/assets/inline.css">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="icon" href="/assets/healix-mark.png">
+
+<aside><div class="brand"><img class="logo-mark" src="/assets/healix-mark.png" alt="HEALIX"><div class="brand-text"><div class="brand-word">HEALIX</div><div class="brand-sub">SELF-HEALING AI SWARM</div></div></div><a href="/" class="navlink"><span>Home</span><span class="n" data-count="incidents">·</span></a><a href="/projects" class="navlink"><span>Projects</span></a><a href="/chat" class="navlink on"><span>Chats</span></a><a href="/tasks" class="navlink"><span>Tasks</span></a><a href="/problems" class="navlink"><span>Problems</span><span class="n" data-count="incidents">·</span></a><a href="/approvals" class="navlink"><span>Approvals</span></a><a href="/activity" class="navlink"><span>Activity</span></a><a href="/settings" class="navlink"><span>Settings</span></a><div class="sidefoot"><a href="/staging">Staging</a></div></aside>
+<main class="cx-main">
+  <div id="page-state" class="page-state" role="status" aria-live="polite">Loading…</div>
+  <div class="crumb"><a href="/projects">Projects</a><span class="sep">/</span><span id="crumbName" data-s="6b99de8b69"><a id="crumbLink" href="#"></a><span class="sep">/</span></span><b>Chat</b></div>
+
+  <section class="cx-hero">
+    <div class="cx-id">
+      <div class="cx-avatar" id="pavat">S</div>
+      <div data-s="3922d32600">
+        <h1 id="title">Chats</h1>
+        <div class="cx-meta" id="meta"></div>
+      </div>
+    </div>
+    <div class="row" data-s="33fcd4c359">
+      <select id="project" data-s="27af8985f8"></select>
+      <a class="act" id="openProject" data-s="6b99de8b69">Open project</a>
+    </div>
+  </section>
+
+  <div class="chat">
+    <div class="chat-head">
+      <div class="who">
+        <span class="avatar" id="pavat2" data-s="ff05e1a363">S</span>
+        <div><div class="t" id="ptitle">Swarm</div><div class="s" id="psub">workspace</div></div>
+      </div>
+      <div class="chips" id="chips" data-s="41d7d7e25b"></div>
+    </div>
+    <div class="thread-scroll" id="scroll"><div class="msgs" id="msgs"></div></div>
+    <div data-s="d461c96de5">
+      <div id="mention" class="mention-box" data-s="6b99de8b69"></div>
+      <div class="composer">
+        <select id="modelSel" title="Model" data-s="688f0e0b2c" aria-label="Model"></select>
+        <textarea id="msg" rows="1" placeholder="Message… (@ to tag an agent)"></textarea>
+        <button class="send" id="send" title="Send">↑</button>
+      </div>
+      <div class="cx-hint">Enter sends · Shift+Enter for a new line</div>
+    </div>
+  </div>
+</main>
+<script src="/assets/app.js"></script>
+<script type="module" src="/assets/pages/chat.js"></script>
+</html>

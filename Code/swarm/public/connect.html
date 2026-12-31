@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Connect a project · HEALIX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/shell.css">
+<link rel="stylesheet" href="/assets/phase6.css">
+<link rel="stylesheet" href="/assets/inline.css">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="icon" href="/assets/healix-mark.png">
+<aside><div class="brand"><img class="logo-mark" src="/assets/healix-mark.png" alt="HEALIX"><div class="brand-text"><div class="brand-word">HEALIX</div><div class="brand-sub">SELF-HEALING AI SWARM</div></div></div><a href="/" class="navlink"><span>Home</span><span class="n" data-count="incidents">·</span></a><a href="/projects" class="navlink on"><span>Projects</span></a><a href="/chat" class="navlink"><span>Chats</span></a><a href="/tasks" class="navlink"><span>Tasks</span></a><a href="/problems" class="navlink"><span>Problems</span><span class="n" data-count="incidents">·</span></a><a href="/approvals" class="navlink"><span>Approvals</span></a><a href="/activity" class="navlink"><span>Activity</span></a><a href="/settings" class="navlink"><span>Settings</span></a><div class="sidefoot"><a href="/staging">Staging</a></div></aside>
+<main>
+  <div id="page-state" class="page-state" role="status" aria-live="polite">Loading…</div>
+  <div class="crumb"><a href="/projects">Projects</a><span class="sep">/</span><b>Connect</b></div>
+  <h1>Connect a project</h1>
+  <p class="sub">A project is a URL the swarm checks, the log it reads, and the places it deploys to.</p>
+
+  <div class="card" data-s="87c136dfd0">
+    <div data-s="b39199b1e3">From GitHub</div>
+    <div class="small muted" data-s="761d3addb2">Pick a repository your account can read. It joins the swarm with its default health check.</div>
+    <div class="row" data-s="f3d7ce7732">
+      <input id="q" placeholder="Search your repositories…" data-s="6c0d09d5fa">
+      <button class="act" id="find">Find</button>
+    </div>
+    <div id="repos" data-s="56f4356299"></div>
+    <div class="row" data-s="234aa585c6">
+      <input id="manual" placeholder="or type owner/name" data-s="97445a8d93">
+      <button class="act primary" id="connect">Connect repository</button>
+    </div>
+    <div class="small" id="note" data-s="8a77e5a311"></div>
+  </div>
+
+  <div class="card">
+    <div data-s="b39199b1e3">Any project</div>
+    <div class="small muted" data-s="da12f2858b">A health URL is all that is needed to start watching. Rehearsal and production targets are optional and can be added later.</div>
+
+    <div class="form-grid">
+      <div class="field"><label for="cname">Project name</label><input id="cname" placeholder="Billing API"></div>
+      <div class="field"><label for="crepo">Repository (optional)</label><input id="crepo" placeholder="owner/name"></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="chealth">Health URL</label><input id="chealth" placeholder="https://app.example.com/health"></div>
+      <div class="field"><label for="cmarker">Expected text (optional)</label><input id="cmarker" placeholder="ok"></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="clog">Log unit (optional)</label><input id="clog" placeholder="journalctl -u myapp"></div>
+      <div class="field"><label for="cbase">Canary base URL (optional)</label><input id="cbase" placeholder="https://app.example.com"></div>
+    </div>
+
+    <div data-s="51226795f3">Rehearsal target</div>
+    <div class="form-grid">
+      <div class="field"><label for="csdir">Directory</label><input id="csdir" placeholder="/home/ubuntu/rehearsal/app"></div>
+      <div class="field"><label for="csunit">systemd unit</label><input id="csunit" placeholder="app-stage.service"></div>
+    </div>
+
+    <div data-s="51226795f3">Production target (optional)</div>
+    <div class="form-grid">
+      <div class="field"><label for="cpdir">Directory</label><input id="cpdir" placeholder="/home/ubuntu/app"></div>
+      <div class="field"><label for="cpunit">systemd unit</label><input id="cpunit" placeholder="app.service"></div>
+    </div>
+    <div class="field"><label for="cphealth">Production health URL</label><input id="cphealth" placeholder="Same as the health URL if left blank"></div>
+
+    <div class="row" data-s="fe7b4979fe">
+      <button class="act primary" id="cconnect">Connect project</button>
+      <div class="small" id="cnote"></div>
+    </div>
+  </div>
+</main>
+<script src="/assets/app.js"></script>
+<script type="module" src="/assets/pages/connect.js"></script>
+</html>

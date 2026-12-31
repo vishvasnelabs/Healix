@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help &amp; guide · HEALIX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/shell.css">
+<link rel="stylesheet" href="/assets/phase6.css">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="icon" href="/assets/healix-mark.png">
+</head>
+<body class="theme-system">
+<aside><div class="brand"><img class="logo-mark" src="/assets/healix-mark.png" alt="HEALIX"><div class="brand-text"><div class="brand-word">HEALIX</div><div class="brand-sub">SELF-HEALING AI SWARM</div></div></div><a href="/" class="navlink"><span>Home</span><span class="n" data-count="incidents">·</span></a><a href="/projects" class="navlink"><span>Projects</span></a><a href="/chat" class="navlink"><span>Chats</span></a><a href="/tasks" class="navlink"><span>Tasks</span></a><a href="/problems" class="navlink"><span>Problems</span><span class="n" data-count="incidents">·</span></a><a href="/approvals" class="navlink"><span>Approvals</span></a><a href="/activity" class="navlink"><span>Activity</span></a><a href="/settings" class="navlink"><span>Settings</span></a><div class="sidefoot"><a href="/staging">Staging</a></div></aside>
+<main>
+  <div id="page-state" class="page-state" role="status" aria-live="polite">Loading…</div>
+  <div class="crumb"><a href="/">← Home</a></div>
+  <h1>How to use HEALIX</h1>
+  <p class="sub">HEALIX watches your projects for failures, diagnoses them, proposes safe repairs, and waits for human approval before any write. New workspaces start clean — this guide explains every step.</p>
+
+  <div class="help-grid">
+    <div class="help-step card">
+      <span class="help-step-num">1</span>
+      <div><h3>Connect a project</h3><p class="small muted">Open <a href="/connect">Connect</a> and add a project: name, repository path or GitHub repo, health URL, and the test command HEALIX should run. Each project belongs to your workspace only.</p></div>
+    </div>
+    <div class="help-step card">
+      <span class="help-step-num">2</span>
+      <div><h3>Run a check</h3><p class="small muted">On <a href="/">Home</a>, press <b>Check everything now</b>. HEALIX probes health endpoints, scans logs and indexes symbols; problems appear under <a href="/problems">Problems</a> with a severity level from L1 (critical) to L4 (low).</p></div>
+    </div>
+    <div class="help-step card">
+      <span class="help-step-num">3</span>
+      <div><h3>Open a problem and ask an agent</h3><p class="small muted">Click any problem to see its timeline, evidence, index hits and agent conversation. Use <a href="/chat">Chats</a> to ask an agent to explain something or plan a fix in plain language.</p></div>
+    </div>
+    <div class="help-step card">
+      <span class="help-step-num">4</span>
+      <div><h3>Review and approve fixes</h3><p class="small muted">Critical and high repairs stop for approval. Open <a href="/approvals">Approvals</a>, read the evidence and staging summary, then approve or reject with a comment. Every decision is written to the audit ledger.</p></div>
+    </div>
+    <div class="help-step card">
+      <span class="help-step-num">5</span>
+      <div><h3>Follow activity and control access</h3><p class="small muted">Use <a href="/activity">Activity</a> and <a href="/runs">Runs</a> to see what agents did. Create scoped keys at <a href="/keys">API keys</a> for scripts. <a href="/settings">Settings</a> holds the kill switch, model provider and limits.</p></div>
+    </div>
+  </div>
+
+  <div class="help-callout card">
+    <h3>Safety controls you should know</h3>
+    <ul class="small muted">
+      <li><b>Kill switch</b> — Settings pauses every write, deploy, promotion and repair immediately.</li>
+      <li><b>Approvals and SLA</b> — risky repairs wait for a person; approval deadlines are visible in the console.</li>
+      <li><b>No silent production edits</b> — fixes are proposed in a fresh clone with tests; the verifier must pass before anything is promoted.</li>
+      <li><b>Secrets</b> — provider keys, GitHub tokens and database URLs never appear in the console or logs; scripts use scoped API keys.</li>
+      <li><b>Your workspace</b> — projects, problems, fixes and keys are isolated to your account/workspace.</li>
+    </ul>
+  </div>
+
+  <div class="help-callout card">
+    <h3>Quick troubleshooting</h3>
+    <ul class="small muted">
+      <li><b>Nothing is showing after sign-in</b> — your workspace is fresh. Start with step 1 (Connect a project).</li>
+      <li><b>A check fails</b> — confirm the project health URL and test command under Connect/Projects, then run Check everything now again.</li>
+      <li><b>An approval is waiting</b> — open Approvals; approve or reject with a short note. Overdue approvals are highlighted.</li>
+      <li><b>You need help from the owner</b> — ask an administrator to add your email to the Firebase operator allow-list and check that your email is verified.</li>
+    </ul>
+  </div>
+</main>
+<script src="/assets/app.js"></script>
+<script type="module" src="/assets/pages/help.js"></script>
+</body>
+</html>

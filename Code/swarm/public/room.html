@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incident room · HEALIX</title>
+</head><body>
+<div class="wrap">
+  <div id="page-state" class="page-state" role="status" aria-live="polite">Loading…</div>
+  <header>
+    <div class="mark">S</div>
+    <a class="back" href="/">← board</a>
+    <h1 id="title">Loading…</h1>
+    <span id="pills"></span>
+    <a id="prlink" class="pill" data-s="6b99de8b69" target="_blank" rel="noreferrer">pull request</a>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <nav>
+    <button data-t="timeline" class="on">Timeline</button>
+    <button data-t="conversation">Conversation</button>
+    <button data-t="code">Code</button>
+    <button data-t="tokens">Tokens</button>
+    <button data-t="deploys">Deployments</button>
+  </nav>
+
+  <section class="panel on" id="p-timeline"><div class="card"><h3>Every turn</h3><div id="turns"></div></div></section>
+  <section class="panel" id="p-conversation"><div id="convo"></div></section>
+  <section class="panel" id="p-code"><div id="code"></div></section>
+  <section class="panel" id="p-tokens"><div id="tok"></div></section>
+  <section class="panel" id="p-deploys"><div id="dep"></div></section>
+</div>
+
+<script src="/assets/app.js"></script>
+<script type="module" src="/assets/pages/room.js"></script>
+</body></html>
