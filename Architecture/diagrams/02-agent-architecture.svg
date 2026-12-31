@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" role="img" aria-label="HEALIX AI agent architecture" data-uid="d02">
+<defs>
+<pattern id="d02-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#132033" stroke-width="0.6"/></pattern>
+<marker id="d02-ar-60a5fa" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker>
+<marker id="d02-ar-a78bfa" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker>
+</defs>
+<style>text{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}</style>
+<rect x="0" y="0" width="1600" height="980" fill="#020617"/>
+<rect x="0" y="0" width="1600" height="980" fill="url(#d02-grid)" opacity="0.75"/>
+<text class="t" x="34" y="36" font-size="11" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.1em">02 · AI AGENT ARCHITECTURE</text>
+<text class="t" x="34" y="56" font-size="9.4" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">Nine seeded agents, one coordinator, a factory that creates and retires specialists</text>
+<rect x="30" y="76" width="1540" height="150" rx="14" fill="rgba(15,23,42,0.30)" stroke="#60a5fa" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="46" y="97" font-size="9.6" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">COORDINATION LAYER</text>
+<text class="t" x="1556" y="97" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">Orchestrator is the only component that decides; every step is written before it happens</text>
+<rect x="48" y="112" width="420" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="48" y="112" width="420" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 56 113.6 L 460 113.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="60" cy="129.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="69" y="133.5" font-size="12.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Orchestrator</text>
+<text class="t" x="457" y="130" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Lead · T2</text>
+<text class="t" x="69" y="150" font-size="8.4" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">plan() → ordered steps + budget · run() enforces the 24-step ceiling</text>
+<text class="t" x="69" y="164" font-size="8.4" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">transitions via state.mjs · applies the first matching active skill</text>
+<text class="t" x="69" y="178" font-size="8.4" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">never calls a tool itself: each action is a named step handed to a specialist</text>
+<text class="t" x="69" y="192" font-size="8.4" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">on refusal writes a &#x27;refused&#x27; step; escalates to needs_human</text>
+<rect x="488" y="112" width="290" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="488" y="112" width="290" height="100" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 496 113.6 L 770 113.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="500" cy="129.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="509" y="133.5" font-size="11.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">State machine · state.mjs</text>
+<text class="t" x="767" y="130" font-size="8.2" fill="#34d399" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">8 states</text>
+<text class="t" x="509" y="150" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">open → diagnosing → patching → verifying</text>
+<text class="t" x="509" y="164" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">→ staged → released(human only) · rolled_back</text>
+<text class="t" x="509" y="178" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">guard: has_budget · actionable · gate_cleared</text>
+<text class="t" x="509" y="192" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">illegal edges are refused and recorded</text>
+<rect x="798" y="112" width="300" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="798" y="112" width="300" height="100" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 806 113.6 L 1090 113.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="810" cy="129.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="819" y="133.5" font-size="11.2" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">Autopilot (opt-in timer)</text>
+<text class="t" x="1087" y="130" font-size="8.2" fill="#34d399" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">15 min</text>
+<text class="t" x="819" y="150" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">SWARM_AUTOPILOT=1 · limit 2 incidents</text>
+<text class="t" x="819" y="164" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">diagnose → skip below 0.55 confidence</text>
+<text class="t" x="819" y="178" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">patch only when SWARM_WRITES=1</text>
+<text class="t" x="819" y="192" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">calls cartographer + pipeline directly</text>
+<rect x="1118" y="112" width="434" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1118" y="112" width="434" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1126 113.6 L 1544 113.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1130" cy="129.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="1139" y="133.5" font-size="11.2" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Auto-specialists · factory.mjs</text>
+<text class="t" x="1541" y="130" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">T0 probation</text>
+<text class="t" x="1139" y="150" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">ensureSpecialist({faultClass}) for unseen log-&lt;sig&gt; classes</text>
+<text class="t" x="1139" y="164" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">one agent row per fault class · parent null · depth 0</text>
+<text class="t" x="1139" y="178" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">runs in-process; the Orchestrator executes its turns</text>
+<text class="t" x="1139" y="192" font-size="8.2" fill="#cbd5e1" font-weight="400" text-anchor="start" opacity="1.0">no autonomous process — no per-agent container</text>
+<path d="M 468.0 152.0 L 488.0 152.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<path d="M 470.0 202.0 L 480.0 202.0 L 480.0 226.0 L 1335.0 226.0 L 1335.0 212.0" fill="none" stroke="#60a5fa" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="900" y="240" font-size="7.8" fill="#60a5fa" font-weight="400" text-anchor="middle" opacity="1.0">ensureSpecialist() · applySkill() · roster()</text>
+<rect x="30" y="246" width="1000" height="400" rx="14" fill="rgba(15,23,42,0.30)" stroke="#60a5fa" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="46" y="267" font-size="9.6" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">PIPELINE AGENTS · 7 OF 9</text>
+<text class="t" x="1016" y="267" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">in-process ESM modules · no agent-to-agent network calls</text>
+<rect x="46" y="288" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="46" y="288" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 54 289.6 L 238 289.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="58" cy="305.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="67" y="309.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Sentinel</text>
+<text class="t" x="235" y="306" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Watchdog · T2</text>
+<text class="t" x="67" y="321.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">sentinel.mjs · 60 s probes</text>
+<text class="t" x="67" y="333.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">opens / dedupes incidents</text>
+<text class="t" x="67" y="344.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">writes slo_samples, steps</text>
+<rect x="302" y="288" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="302" y="288" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 310 289.6 L 494 289.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="314" cy="305.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="323" y="309.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Cartographer</text>
+<text class="t" x="491" y="306" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Mapper · T1</text>
+<text class="t" x="323" y="321.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">frame → file → symbol → blame</text>
+<text class="t" x="323" y="333.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">confidence 0.05–0.95 · floor 0.55</text>
+<text class="t" x="323" y="344.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">writes hypothesis, steps, runs</text>
+<rect x="558" y="288" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="558" y="288" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 566 289.6 L 750 289.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="570" cy="305.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="579" y="309.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Surgeon</text>
+<text class="t" x="747" y="306" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Fixer · T1</text>
+<text class="t" x="579" y="321.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">recipe or LLM one-line replace</text>
+<text class="t" x="579" y="333.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">find must match exactly once</text>
+<text class="t" x="579" y="344.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">writes llm_calls, patch, steps</text>
+<rect x="814" y="288" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="814" y="288" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 822 289.6 L 1006 289.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="826" cy="305.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="835" y="309.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Warden</text>
+<text class="t" x="1003" y="306" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Security · T1</text>
+<text class="t" x="835" y="321.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">forbidden paths · secrets · deps</text>
+<text class="t" x="835" y="333.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">diff ≤ 40 lines / ≤ 3 files</text>
+<text class="t" x="835" y="344.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">pure function · blocks fail-closed</text>
+<rect x="46" y="440" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="46" y="440" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 54 441.6 L 238 441.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="58" cy="457.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="67" y="461.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Tracer</text>
+<text class="t" x="235" y="458" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Forensics · T1</text>
+<text class="t" x="67" y="473.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">normalise + sha1 signature</text>
+<text class="t" x="67" y="485.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">classifies journald lines</text>
+<text class="t" x="67" y="496.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">writes log_signatures, titles</text>
+<rect x="302" y="440" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="302" y="440" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 310 441.6 L 494 441.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="314" cy="457.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="323" y="461.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Verifier</text>
+<text class="t" x="491" y="458" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Prover · T1</text>
+<text class="t" x="323" y="473.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">fresh clone + apply patch</text>
+<text class="t" x="323" y="485.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">runs subject test_cmds</text>
+<text class="t" x="323" y="496.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">writes runs, steps</text>
+<rect x="558" y="440" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="558" y="440" width="200" height="100" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 566 441.6 L 750 441.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="570" cy="457.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="579" y="461.5" font-size="11.4" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">GitHub client</text>
+<text class="t" x="747" y="458" font-size="8.2" fill="#34d399" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">helper · NOT an agent</text>
+<text class="t" x="579" y="473.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">api.github.com REST calls</text>
+<text class="t" x="579" y="485.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">branch · file · PR · tarball</text>
+<text class="t" x="579" y="496.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">assertNotBase · never merges</text>
+<rect x="814" y="440" width="200" height="100" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="814" y="440" width="200" height="100" rx="8" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 822 441.6 L 1006 441.6" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="826" cy="457.5" r="3.1" fill="#60a5fa" opacity="0.95"/>
+<text class="t" x="835" y="461.5" font-size="11.4" fill="#bfdbfe" font-weight="700" text-anchor="left" opacity="1.0">Herald</text>
+<text class="t" x="1003" y="458" font-size="8.2" fill="#60a5fa" font-weight="700" text-anchor="end" opacity="1.0" letter-spacing="0.04em">Release · T1</text>
+<text class="t" x="835" y="473.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">deploy → health → canary</text>
+<text class="t" x="835" y="485.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">rollback to .prev on failure</text>
+<text class="t" x="835" y="496.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">promote() via deploy.prod</text>
+<path d="M 246.0 338.0 L 302.0 338.0" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="274" y="330" font-size="7.2" fill="#93c5fd" font-weight="400" text-anchor="middle" opacity="1.0">incident</text>
+<path d="M 502.0 338.0 L 558.0 338.0" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="530" y="330" font-size="7.2" fill="#93c5fd" font-weight="400" text-anchor="middle" opacity="1.0">hypothesis</text>
+<path d="M 758.0 338.0 L 814.0 338.0" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="786" y="330" font-size="7.2" fill="#93c5fd" font-weight="400" text-anchor="middle" opacity="1.0">diff</text>
+<path d="M 146.0 388.0 L 146.0 440.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="152" y="418" font-size="7.6" fill="#93c5fd" font-weight="400" text-anchor="start" opacity="1.0">log lines</text>
+<path d="M 914.0 388.0 L 914.0 412.0 L 402.0 412.0 L 402.0 440.0" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="658" y="406" font-size="7.6" fill="#93c5fd" font-weight="400" text-anchor="middle" opacity="1.0">cleared diff</text>
+<path d="M 502.0 490.0 L 558.0 490.0" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="530" y="482" font-size="7.2" fill="#93c5fd" font-weight="400" text-anchor="middle" opacity="1.0">PR</text>
+<path d="M 758.0 490.0 L 814.0 490.0" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="786" y="482" font-size="7.2" fill="#93c5fd" font-weight="400" text-anchor="middle" opacity="1.0">sha/PR</text>
+<text class="t" x="46" y="562.0" font-size="7.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">All seven are plain ESM modules imported into the server process and called by Orchestrator / pipeline.mjs. The GitHub client is a helper module, not an agent. Archivist (seeded agent, T2, Memory) has</text>
+<text class="t" x="46" y="574.6" font-size="7.8" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">no dedicated module: the ledger it describes is incident_steps + runs + llm_calls. The only real agent hand-off is task delegation via agent_messages (worker pool, see below).</text>
+<path d="M 258.0 212.0 L 258.0 246.0" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-60a5fa))"/>
+<text class="t" x="266" y="233" font-size="7.7" fill="#93c5fd" font-weight="400" text-anchor="start" opacity="1.0">calls Cartographer.diagnose() + pipeline.patchIncident()</text>
+<rect x="1050" y="246" width="520" height="400" rx="14" fill="rgba(15,23,42,0.30)" stroke="#60a5fa" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="1066" y="267" font-size="9.6" fill="#60a5fa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">AGENT FACTORY, SKILLS &amp; TASK POOL</text>
+<text class="t" x="1556" y="267" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">agents are database rows</text>
+<rect x="1066" y="288" width="488" height="74" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1066" y="288" width="488" height="74" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1074 289.6 L 1546 289.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1078" cy="305.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1087" y="309.5" font-size="11.0" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">agents table (roster)</text>
+<text class="t" x="1087" y="321.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">9 seeded rows: Orchestrator, Sentinel, Tracer, Cartographer,</text>
+<text class="t" x="1087" y="333.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">Surgeon, Warden, Verifier, Herald, Archivist · persona · tools</text>
+<text class="t" x="1087" y="344.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">tier · probation · accuracy · skills_md · fault_class</text>
+<rect x="1066" y="372" width="488" height="66" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1066" y="372" width="488" height="66" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1074 373.6 L 1546 373.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1078" cy="389.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1087" y="393.5" font-size="11.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">createAgent()</text>
+<text class="t" x="1087" y="405.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">new agent → T0 · probation 10 runs · spawn_depth = parent + 1 (max 2)</text>
+<text class="t" x="1087" y="417.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">sources: POST /api/agents · /api/swarm/staff · chat create_agent</text>
+<rect x="1066" y="448" width="488" height="62" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1066" y="448" width="488" height="62" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1074 449.6 L 1546 449.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1078" cy="465.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1087" y="469.5" font-size="11.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">recordOutcome()</text>
+<text class="t" x="1087" y="481.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">accuracy = correct / runs · ≥10 correct &amp; ≥70% → T1 active</text>
+<text class="t" x="1087" y="493.09999999999997" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">≥20 runs below 70% → retired · outcome step written on incident</text>
+<rect x="1066" y="520" width="488" height="82" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1066" y="520" width="488" height="82" rx="8" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1074 521.6 L 1546 521.6" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1078" cy="537.5" r="3.1" fill="#34d399" opacity="0.95"/>
+<text class="t" x="1087" y="541.5" font-size="11.0" fill="#a7f3d0" font-weight="700" text-anchor="left" opacity="1.0">skills (learned runbooks)</text>
+<text class="t" x="1087" y="553.7" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">draft → tested → active · needs steps, assertions, rollback</text>
+<text class="t" x="1087" y="565.1" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">forbidden tools: deploy, merge, release, rotate-key, delete-data</text>
+<text class="t" x="1087" y="576.5" font-size="8.0" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">matchSkill(trigger kind/contains) · applySkill logs skill_runs</text>
+<rect x="30" y="666" width="1540" height="242" rx="14" fill="rgba(15,23,42,0.30)" stroke="#a78bfa" stroke-width="1.1" opacity="0.95" stroke-dasharray="6 5"/>
+<text class="t" x="46" y="687" font-size="9.6" fill="#a78bfa" font-weight="700" text-anchor="start" opacity="1.0" letter-spacing="0.08em">SHARED STATE &amp; AUDIT — HOW AGENTS ACTUALLY COMMUNICATE</text>
+<text class="t" x="1556" y="687" font-size="8.4" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">direct function calls + PostgreSQL rows · no message bus</text>
+<text class="t" x="48" y="714" font-size="8.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">Agents do not exchange RPCs. Orchestrator / pipeline call module functions in-process, and every action, refusal, token and decision is persisted as a row. The worker pool runs delegated tasks (tasks → task_steps) and passes</text>
+<text class="t" x="48" y="728" font-size="8.1" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">hand-offs between agents as agent_messages rows. This ledger is what the console&#x27;s incident room, activity and transcripts pages read.</text>
+<rect x="48" y="746" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="48" y="746" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 56 747.6 L 332 747.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="60" cy="763.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="69" y="767.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">incident_steps</text>
+<text class="t" x="69" y="779.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">every action + refusal</text>
+<rect x="350" y="746" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="350" y="746" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 358 747.6 L 634 747.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="362" cy="763.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="371" y="767.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">runs</text>
+<text class="t" x="371" y="779.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">tokens · ms · ok</text>
+<rect x="652" y="746" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="652" y="746" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 660 747.6 L 936 747.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="664" cy="763.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="673" y="767.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">llm_calls</text>
+<text class="t" x="673" y="779.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">verbatim prompt + response</text>
+<rect x="954" y="746" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="954" y="746" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 962 747.6 L 1238 747.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="966" cy="763.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="975" y="767.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">incidents</text>
+<text class="t" x="975" y="779.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">state · hypothesis · patch</text>
+<rect x="1256" y="746" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1256" y="746" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1264 747.6 L 1540 747.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1268" cy="763.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1277" y="767.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">deployments · approvals</text>
+<text class="t" x="1277" y="779.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">staging + production gates</text>
+<rect x="48" y="804" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="48" y="804" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 56 805.6 L 332 805.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="60" cy="821.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="69" y="825.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">agents</text>
+<text class="t" x="69" y="837.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">roster · tier · accuracy</text>
+<rect x="350" y="804" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="350" y="804" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 358 805.6 L 634 805.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="362" cy="821.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="371" y="825.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">skills · skill_runs</text>
+<text class="t" x="371" y="837.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">runbook executions</text>
+<rect x="652" y="804" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="652" y="804" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 660 805.6 L 936 805.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="664" cy="821.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="673" y="825.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">tasks · task_steps</text>
+<text class="t" x="673" y="837.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">claimed by SWARM_WORKERS</text>
+<rect x="954" y="804" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="954" y="804" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 962 805.6 L 1238 805.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="966" cy="821.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="975" y="825.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">agent_messages</text>
+<text class="t" x="975" y="837.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">delegate / report notes</text>
+<rect x="1256" y="804" width="292" height="48" rx="8" fill="#0b1220" stroke="none" stroke-width="1.3" opacity="1.0"/>
+<rect x="1256" y="804" width="292" height="48" rx="8" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.5" opacity="1.0"/>
+<path d="M 1264 805.6 L 1540 805.6" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="1268" cy="821.5" r="3.1" fill="#a78bfa" opacity="0.95"/>
+<text class="t" x="1277" y="825.5" font-size="9.8" fill="#ddd6fe" font-weight="700" text-anchor="left" opacity="1.0">chats</text>
+<text class="t" x="1277" y="837.6" font-size="7.9" fill="#cbd5e1" font-weight="400" text-anchor="left" opacity="0.92">per-project conversation</text>
+<text class="t" x="48" y="876" font-size="8.0" fill="#fda4af" font-weight="400" text-anchor="start" opacity="1.0">Archivist = seeded agent row (T2, Memory) with no active module wiring; its role is fulfilled by the ledger tables above.</text>
+<text class="t" x="48" y="892" font-size="8.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">Other seeded rows that are labels rather than running loops: Tracer is called inside Sentinel, Warden/Verifier/Herald are called by pipeline.mjs.</text>
+<path d="M 500.0 646.0 L 500.0 666.0" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#url(#d02-ar-a78bfa))"/>
+<text class="t" x="508" y="660" font-size="7.6" fill="#a78bfa" font-weight="400" text-anchor="start" opacity="1.0">writes</text>
+<rect x="34" y="936" width="11" height="11" rx="3" fill="rgba(23,37,84,0.65)" stroke="#60a5fa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="51" y="945" font-size="9.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">AI agent (seeded row + module)</text>
+<rect x="235.54" y="936" width="11" height="11" rx="3" fill="rgba(6,78,59,0.45)" stroke="#34d399" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="252.54" y="945" font-size="9.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">support module / helper</text>
+<rect x="399.154" y="936" width="11" height="11" rx="3" fill="rgba(46,16,101,0.60)" stroke="#a78bfa" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="416.154" y="945" font-size="9.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">PostgreSQL table group</text>
+<rect x="557.35" y="936" width="11" height="11" rx="3" fill="rgba(59,38,6,0.55)" stroke="#fbbf24" stroke-width="1.1" opacity="1.0"/>
+<text class="t" x="574.35" y="945" font-size="9.0" fill="#94a3b8" font-weight="400" text-anchor="start" opacity="1.0">external call (Surgeon→LLM)</text>
+<text class="t" x="1566" y="946" font-size="8.6" fill="#64748b" font-weight="400" text-anchor="end" opacity="1.0">arrows = call / data flow along the pipeline</text>
+</svg>
