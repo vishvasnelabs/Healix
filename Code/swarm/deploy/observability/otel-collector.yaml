@@ -1,0 +1,59 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+
+processors:
+  # Normals are head-sampled at 20%; errors and slow traces are always kept.
+  tail_sampling:
+    decision_wait: 5s
+    num_traces: 2000
+    expected_new_traces_per_sec: 20
+    policies:
+      - name: keep-errors
+        type: status_code
+        status_code:
+          status_codes: [ERROR]
+      - name: keep-incident-traces
+        type: ottl_condition
+        ottl_condition:
+          error_mode: ignore
+          span:
+            - 'attributes["healix.incident_id"] != ""'
+      - name: keep-slow
+        type: latency
+        latency:
+          threshold_ms: 3000
+      - name: sample-normals
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 20
+  batch:
+    timeout: 2s
+    send_batch_size: 256
+
+exporters:
+  otlp/tempo:
+    endpoint: 127.0.0.1:14317
+    tls:
+      insecure: true
+
+extensions:
+  health_check:
+    endpoint: 127.0.0.1:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling, batch]
+      exporters: [otlp/tempo]
+  telemetry:
+    metrics:
+      level: none
+    logs:
+      level: info

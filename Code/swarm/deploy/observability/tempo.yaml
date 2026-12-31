@@ -1,0 +1,40 @@
+# Template — scripts/observability-setup.sh replaces __OBS_DIR__ with the runtime directory.
+server:
+  http_listen_address: 127.0.0.1
+  http_listen_port: 3200
+  grpc_listen_address: 127.0.0.1
+  grpc_listen_port: 9097
+  log_level: info
+
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 127.0.0.1:14317
+        http:
+          endpoint: 127.0.0.1:14318
+
+storage:
+  trace:
+    backend: local
+    local:
+      path: __OBS_DIR__/data/tempo/traces
+    wal:
+      path: __OBS_DIR__/data/tempo/wal
+
+live_store:
+  wal:
+    path: __OBS_DIR__/data/tempo/live-store/traces
+  shutdown_marker_dir: __OBS_DIR__/data/tempo/live-store/shutdown-marker
+  max_block_duration: 5m
+
+backend_scheduler:
+  local_work_path: __OBS_DIR__/data/tempo/scheduler
+  provider:
+    compaction:
+      compaction:
+        block_retention: 720h
+
+usage_report:
+  reporting_enabled: false

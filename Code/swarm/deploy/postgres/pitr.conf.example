@@ -1,0 +1,17 @@
+# HEALIX · PostgreSQL point-in-time recovery template (HX-07)
+# Append these to the cluster's postgresql.conf (or include via postgresql.auto.conf)
+# on the production host, create /var/backups/healix/wal owned by postgres 0700,
+# then reload/restart. Take a base backup first so WAL has a starting point:
+#   pg_basebackup -D /var/backups/healix/base -Fp -Xs -P
+#
+# Restore target (RPO <= 5 minutes, RTO < 1 hour with the restore drill):
+#   recovery_target_time = 'YYYY-MM-DD HH:MM:SS+05:30'
+#   restore_command = 'cp /var/backups/healix/wal/%f %p'
+#   recovery_target_action = 'promote'
+
+wal_level = replica
+archive_mode = on
+archive_command = 'test ! -f /var/backups/healix/wal/%f && cp %p /var/backups/healix/wal/%f'
+archive_timeout = 300
+wal_keep_size = '512MB'
+max_wal_senders = 4

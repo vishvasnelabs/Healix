@@ -1,0 +1,15 @@
+[Unit]
+Description=HEALIX nightly database backup
+
+[Service]
+Type=oneshot
+User=healix
+Group=healix
+WorkingDirectory=/opt/healix/swarm
+EnvironmentFile=/etc/healix/secrets.env
+Environment=BACKUP_DIR=/var/backups/healix
+ExecStart=/opt/healix/swarm/scripts/backup-db.sh
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

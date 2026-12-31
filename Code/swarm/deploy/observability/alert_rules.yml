@@ -1,0 +1,170 @@
+groups:
+  - name: healix-pipeline
+    rules:
+      - alert: HealixWorkflowFailed
+        expr: increase(healix_activity_executions_total{outcome="error"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+          owner: platform-on-call
+          runbook_url: docs/runbooks/workflow-failed.md
+        annotations:
+          summary: "A workflow activity is failing"
+          description: "One or more Temporal activities failed in the last five minutes (activity {{ $labels.activity }}). Alerts fire after 1 minute."
+          runbook: docs/runbooks/workflow-failed.md
+
+      - alert: HealixApprovalPastSLA
+        expr: healix_approvals_sla_breached > 0
+        for: 1m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          runbook_url: docs/runbooks/approval-sla.md
+        annotations:
+          summary: "An approval is past its SLA or escalated"
+          description: "Pending approvals older than the response SLA or already escalated: {{ $value }}. Alerts fire after 1 minute."
+          runbook: docs/runbooks/approval-sla.md
+
+      - alert: HealixScheduleMissed
+        expr: healix_schedule_stale == 1
+        for: 1m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          runbook_url: docs/runbooks/schedule-missed.md
+        annotations:
+          summary: "A scheduled job has missed its expected runs"
+          description: "Schedule {{ $labels.schedule }} has not succeeded within three of its intervals. Alerts fire after 1 minute."
+          runbook: docs/runbooks/schedule-missed.md
+
+      - alert: HealixTaskBacklogHigh
+        expr: healix_tasks_open > 20
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          runbook_url: docs/runbooks/task-backlog.md
+        annotations:
+          summary: "Task queue backlog is above threshold"
+          description: "More than 20 tasks are open for more than 5 minutes (currently {{ $value }})."
+          runbook: docs/runbooks/task-backlog.md
+
+      - alert: HealixTemporalDown
+        expr: up{job="temporal"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          owner: platform-on-call
+          runbook_url: docs/runbooks/temporal-down.md
+        annotations:
+          summary: "Temporal metrics endpoint is down"
+          description: "Prometheus cannot scrape the Temporal server for more than 1 minute."
+          runbook: docs/runbooks/temporal-down.md
+
+      - alert: HealixPostgresDown
+        expr: healix_db_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          owner: platform-on-call
+          runbook_url: docs/runbooks/postgres-down.md
+        annotations:
+          summary: "HEALIX cannot reach PostgreSQL"
+          description: "The API metrics scrape failed its database probe for more than 1 minute."
+          runbook: docs/runbooks/postgres-down.md
+
+      - alert: HealixApiDown
+        expr: up{job="healix-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          owner: platform-on-call
+          runbook_url: docs/runbooks/api-down.md
+        annotations:
+          summary: "HEALIX API is not answering Prometheus"
+          description: "Prometheus cannot scrape /metrics on the API for more than 1 minute."
+          runbook: docs/runbooks/api-down.md
+
+      - alert: HealixModelSpendAboveBudget
+        expr: (healix_llm_org_cost_today_usd / clamp_min(healix_llm_org_daily_budget_usd, 0.01)) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          runbook_url: docs/runbooks/model-spend.md
+        annotations:
+          summary: "Organisation model spend is above 80% of the daily budget"
+          description: "Org {{ $labels.org }} has used more than 80% of its daily LLM cost budget for 5 minutes."
+          runbook: docs/runbooks/model-spend.md
+
+      - alert: HealixModelSpendDailyHalfBudget
+        expr: (healix_llm_org_cost_today_usd / clamp_min(healix_llm_org_daily_budget_usd, 0.01)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          service: llm
+          runbook_url: docs/runbooks/model-spend.md
+        annotations:
+          summary: "Daily model spend is above 50% of budget"
+          description: "Org {{ $labels.org }} has used more than 50% of its daily LLM cost budget for 5 minutes."
+
+      - alert: HealixModelSpendMonthlyAboveBudget
+        expr: (healix_llm_org_cost_month_usd / clamp_min(healix_llm_org_month_budget_usd, 0.01)) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          service: llm
+          runbook_url: docs/runbooks/model-spend.md
+        annotations:
+          summary: "Monthly model spend is above 80% of budget"
+          description: "Org {{ $labels.org }} has used more than 80% of its monthly LLM cost budget for 5 minutes."
+
+      - alert: HealixModelProviderWindowHigh
+        expr: (healix_llm_provider_window_calls / clamp_min(healix_llm_provider_window_limit_calls, 1)) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          service: llm
+          runbook_url: docs/runbooks/model-spend.md
+        annotations:
+          summary: "Provider rolling-window usage is above 80%"
+          description: "Provider window {{ $labels.window }} is above 80% of its configured call cap for 5 minutes."
+
+      - alert: HealixModelCircuitBreakerRepeated
+        expr: sum by (provider) (increase(healix_llm_circuit_openings_total[15m])) >= 2
+        for: 1m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          service: llm
+          runbook_url: docs/runbooks/model-provider-outage.md
+        annotations:
+          summary: "Model provider circuit breaker opened repeatedly"
+          description: "Provider {{ $labels.provider }} circuit breaker opened 2+ times in 15 minutes; check primary availability and fallback."
+
+      - alert: HealixRestoreOverdue
+        expr: healix_backup_overdue == 1
+        for: 10m
+        labels:
+          severity: critical
+          owner: platform-on-call
+          runbook_url: docs/runbooks/restore-overdue.md
+        annotations:
+          summary: "Database backup or restore verification is overdue"
+          description: "No database backup newer than the allowed age has been seen for 10 minutes."
+          runbook: docs/runbooks/restore-overdue.md
+
+      - alert: HealixConsoleErrorsSpike
+        expr: increase(healix_console_errors_total[10m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform-on-call
+          runbook_url: docs/runbooks/console-errors.md
+        annotations:
+          summary: "Browser console errors are spiking"
+          description: "More than 5 console errors reported in 10 minutes, sustained for 5 minutes."
+          runbook: docs/runbooks/console-errors.md
