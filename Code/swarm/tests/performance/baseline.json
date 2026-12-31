@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-30T06:56:28.972Z",
+  "thresholds": {
+    "ready": {
+      "min_rps": 8000,
+      "max_p99_ms": 50
+    },
+    "subjects": {
+      "min_rps": 4000,
+      "max_p99_ms": 50
+    },
+    "workflow": {
+      "min_per_s": 15,
+      "max_p95_ms": 2000
+    }
+  },
+  "http": {
+    "ready": {
+      "url": "http://127.0.0.1:3300/ready",
+      "duration_s": 10,
+      "connections": 20,
+      "requests": 153933,
+      "rps": 13993.1,
+      "non2xx": 0,
+      "errors": 0,
+      "latency_ms": {
+        "avg": 0.96,
+        "p95": null,
+        "p97_5": 2,
+        "p99": 2,
+        "max": 8
+      }
+    },
+    "subjects": {
+      "url": "http://127.0.0.1:3300/api/subjects",
+      "duration_s": 10,
+      "connections": 20,
+      "requests": 73348,
+      "rps": 6668.6,
+      "non2xx": 0,
+      "errors": 0,
+      "latency_ms": {
+        "avg": 2.54,
+        "p95": null,
+        "p97_5": 7,
+        "p99": 8,
+        "max": 13
+      }
+    }
+  },
+  "workflow": {
+    "incidents": 24,
+    "completed_needs_human": 24,
+    "elapsed_ms": 357,
+    "throughput_per_s": 67.23,
+    "latency_ms": {
+      "avg": 295.1,
+      "p95": 357,
+      "max": 357
+    },
+    "workers": 2,
+    "injection_ms": 45
+  },
+  "checks": [
+    {
+      "id": "P1-A",
+      "desc": "GET /ready throughput/p99/errors meet thresholds",
+      "pass": true,
+      "detail": "13993.1 req/s · p99 2 ms · non2xx 0"
+    },
+    {
+      "id": "P1-B",
+      "desc": "GET /api/subjects throughput/p99/errors meet thresholds",
+      "pass": true,
+      "detail": "6668.6 req/s · p99 8 ms · non2xx 0"
+    },
+    {
+      "id": "P1-C",
+      "desc": "workflow throughput/p95 with two workers meets thresholds",
+      "pass": true,
+      "detail": "67.23 inc/s · p95 357 ms · 24/24"
+    }
+  ],
+  "pass": true
+}

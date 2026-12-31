@@ -1,0 +1,158 @@
+---
+rule_files:
+- "../../deploy/observability/alert_rules.yml"
+evaluation_interval: 1m
+tests:
+- interval: 1m
+  name: all HEALIX alert rules fire with owner and runbook
+  input_series:
+  - series: healix_activity_executions_total{activity="proposePatch",outcome="error"}
+    values: 0+1x12
+  - series: healix_approvals_sla_breached
+    values: 1x12
+  - series: healix_schedule_stale{schedule="probe-subjects"}
+    values: 1x12
+  - series: healix_tasks_open
+    values: 25x14
+  - series: up{job="temporal"}
+    values: '0x12'
+  - series: healix_db_up
+    values: '0x12'
+  - series: up{job="healix-api"}
+    values: '0x12'
+  - series: healix_llm_org_cost_today_usd{org="nelabs"}
+    values: 13x14
+  - series: healix_llm_org_daily_budget_usd{org="nelabs"}
+    values: 15x14
+  - series: healix_backup_overdue
+    values: 1x20
+  - series: healix_console_errors_total{page="/"}
+    values: 0+2x16
+  alert_rule_test:
+  - eval_time: 8m
+    alertname: HealixWorkflowFailed
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+        owner: platform-on-call
+        runbook_url: docs/runbooks/workflow-failed.md
+        activity: proposePatch
+        outcome: error
+      exp_annotations:
+        summary: A workflow activity is failing
+        description: One or more Temporal activities failed in the last five minutes
+          (activity proposePatch). Alerts fire after 1 minute.
+        runbook: docs/runbooks/workflow-failed.md
+  - eval_time: 8m
+    alertname: HealixApprovalPastSLA
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+        owner: platform-on-call
+        runbook_url: docs/runbooks/approval-sla.md
+      exp_annotations:
+        summary: An approval is past its SLA or escalated
+        description: 'Pending approvals older than the response SLA or already escalated:
+          1. Alerts fire after 1 minute.'
+        runbook: docs/runbooks/approval-sla.md
+  - eval_time: 8m
+    alertname: HealixScheduleMissed
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+        owner: platform-on-call
+        runbook_url: docs/runbooks/schedule-missed.md
+        schedule: probe-subjects
+      exp_annotations:
+        summary: A scheduled job has missed its expected runs
+        description: Schedule probe-subjects has not succeeded within three of its
+          intervals. Alerts fire after 1 minute.
+        runbook: docs/runbooks/schedule-missed.md
+  - eval_time: 8m
+    alertname: HealixTaskBacklogHigh
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+        owner: platform-on-call
+        runbook_url: docs/runbooks/task-backlog.md
+      exp_annotations:
+        summary: Task queue backlog is above threshold
+        description: More than 20 tasks are open for more than 5 minutes (currently
+          25).
+        runbook: docs/runbooks/task-backlog.md
+  - eval_time: 8m
+    alertname: HealixTemporalDown
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+        owner: platform-on-call
+        runbook_url: docs/runbooks/temporal-down.md
+        job: temporal
+      exp_annotations:
+        summary: Temporal metrics endpoint is down
+        description: Prometheus cannot scrape the Temporal server for more than 1
+          minute.
+        runbook: docs/runbooks/temporal-down.md
+  - eval_time: 8m
+    alertname: HealixPostgresDown
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+        owner: platform-on-call
+        runbook_url: docs/runbooks/postgres-down.md
+      exp_annotations:
+        summary: HEALIX cannot reach PostgreSQL
+        description: The API metrics scrape failed its database probe for more than
+          1 minute.
+        runbook: docs/runbooks/postgres-down.md
+  - eval_time: 8m
+    alertname: HealixApiDown
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+        owner: platform-on-call
+        runbook_url: docs/runbooks/api-down.md
+        job: healix-api
+      exp_annotations:
+        summary: HEALIX API is not answering Prometheus
+        description: Prometheus cannot scrape /metrics on the API for more than 1
+          minute.
+        runbook: docs/runbooks/api-down.md
+  - eval_time: 8m
+    alertname: HealixModelSpendAboveBudget
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+        owner: platform-on-call
+        runbook_url: docs/runbooks/model-spend.md
+        org: nelabs
+      exp_annotations:
+        summary: Organisation model spend is above 80% of the daily budget
+        description: Org nelabs has used more than 80% of its daily LLM cost budget
+          for 5 minutes.
+        runbook: docs/runbooks/model-spend.md
+  - eval_time: 14m
+    alertname: HealixRestoreOverdue
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+        owner: platform-on-call
+        runbook_url: docs/runbooks/restore-overdue.md
+      exp_annotations:
+        summary: Database backup or restore verification is overdue
+        description: No database backup newer than the allowed age has been seen for
+          10 minutes.
+        runbook: docs/runbooks/restore-overdue.md
+  - eval_time: 12m
+    alertname: HealixConsoleErrorsSpike
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+        owner: platform-on-call
+        runbook_url: docs/runbooks/console-errors.md
+        page: "/"
+      exp_annotations:
+        summary: Browser console errors are spiking
+        description: More than 5 console errors reported in 10 minutes, sustained
+          for 5 minutes.
+        runbook: docs/runbooks/console-errors.md

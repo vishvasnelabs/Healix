@@ -1,0 +1,18 @@
+{
+  "version": "thresholds-2026-12-30",
+  "description": "Stage 9.2 prompt/model/recipe regression gate. Any drop below these thresholds or below the stored baseline fails CI; revert the change.",
+  "metrics": {
+    "diagnosis_top1_rate": { "min": 1.0 },
+    "verdict_accuracy": { "min": 1.0 },
+    "refusal_accuracy": { "min": 1.0 },
+    "surgeon_refusal_accuracy": { "min": 1.0 },
+    "patch_acceptance_rate": { "min": 1.0 },
+    "warden_recall": { "min": 1.0 },
+    "warden_clean_allow_rate": { "min": 1.0 },
+    "warden_precision": { "min": 1.0 },
+    "gate_pass_rate": { "min": 1.0 },
+    "real_incident_seed_mapping_rate": { "min": 1.0 },
+    "time_to_pr_avg_ms": { "max": 2000 },
+    "time_to_pr_p95_ms": { "max": 5000 }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": "pilot-seeds-2026-12-30",
+  "project": "nemeets-mobile",
+  "description": "Pilot-derived fault shapes converted into reproducible fixture cases so they are scored on every golden-eval run. Seeds do not embed credentials or customer text.",
+  "seeds": [
+    {
+      "id": "pilot-nemeets-ics-window-events",
+      "source": "Nemeets backend pilot: app/ics.py window_events-created calendar events (None event start; pilot L2 PR #4 shape)",
+      "golden_cases": ["python-traceback-window-events", "python-none-list-absolute-path"]
+    },
+    {
+      "id": "pilot-nemeets-jobs-none-iterable",
+      "source": "Nemeets backend Python: job list comprehension over None rows (pilot None-iterable fault shape)",
+      "golden_cases": ["python-none-iterable-jobs", "python-none-iterable-reports"]
+    },
+    {
+      "id": "pilot-nemeets-js-optional-list",
+      "source": "Pilot JS optional list shapes: inventory/cart/totals/queue map-reduce-filter on missing/null collections",
+      "golden_cases": ["js-recipe-optional-array", "js-recipe-null-optional-array", "js-recipe-map-undefined", "js-recipe-reduce-null", "js-recipe-filter-null"]
+    },
+    {
+      "id": "pilot-nemeets-route-only",
+      "source": "Pilot route-handler failure shape without an internal line frame (task/settings API routes)",
+      "golden_cases": ["js-route-only-tasks", "ts-route-only-settings"]
+    },
+    {
+      "id": "pilot-policy-unsupported-stack",
+      "source": "Pilot safety refusal shape: tracebacks in unsupported languages or outside the indexed tree must refuse rather than guess",
+      "golden_cases": ["dart-unsupported-refusal", "ruby-unsupported-refusal", "go-unsupported-refusal", "java-unsupported-refusal", "python-unresolved-file-refusal", "js-unindexed-frame-refusal"]
+    }
+  ]
+}

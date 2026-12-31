@@ -1,0 +1,5 @@
+{
+  "ready": { "min_rps": 8000, "max_p99_ms": 50 },
+  "subjects": { "min_rps": 4000, "max_p99_ms": 50 },
+  "workflow": { "min_per_s": 15, "max_p95_ms": 2000 }
+}
